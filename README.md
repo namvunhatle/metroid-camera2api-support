@@ -68,10 +68,11 @@ adb shell am start -n com.namvunhatle.camera2probe/.MainActivity
 adb pull /sdcard/Download/camera2-<device>-<timestamp>.json
 ```
 
-The app reads metadata only. It requests no permissions, opens no camera, and sends nothing
-over the network. The dump covers every ID in `CameraManager.getCameraIdList()`, the physical
-IDs behind each logical camera, all `CameraCharacteristics` keys by name, and the output
-formats and sizes from `StreamConfigurationMap`.
+The app reads metadata only. It requests only `CAMERA`, for the characteristics keys that are
+permission-gated; it never opens a camera and sends nothing over the network. The dump covers
+every ID in `CameraManager.getCameraIdList()`, the physical IDs behind each logical camera, all
+`CameraCharacteristics` keys by name, and the output, input and reprocessing formats from
+`StreamConfigurationMap`.
 
 ## Limitations
 

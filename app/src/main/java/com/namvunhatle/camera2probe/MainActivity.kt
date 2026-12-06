@@ -1,7 +1,9 @@
 package com.namvunhatle.camera2probe
 
+import android.Manifest
 import android.app.Activity
 import android.content.ContentValues
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -17,6 +19,10 @@ import org.json.JSONObject
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+
+    private companion object {
+        const val CAMERA_PERMISSION_REQUEST = 1
+    }
 
     private val executor = Executors.newSingleThreadExecutor()
     private val mainThread = Handler(Looper.getMainLooper())
@@ -51,7 +57,24 @@ class MainActivity : Activity() {
             )
         }
         setContentView(layout)
-        runDump()
+
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            runDump()
+        } else {
+            status.text = getString(R.string.status_permission)
+            requestPermissions(arrayOf(Manifest.permission.CAMERA), CAMERA_PERMISSION_REQUEST)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_PERMISSION_REQUEST) {
+            runDump()
+        }
     }
 
     private fun runDump() {
