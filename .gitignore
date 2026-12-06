@@ -28,3 +28,9 @@ __pycache__/
 *.log
 .work/
 tmp/
+
+# Android / Gradle
+local.properties
+.kotlin/
+.cxx/
+*.iml

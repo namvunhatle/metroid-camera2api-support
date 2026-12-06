@@ -15,11 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
       - name: Build
         run: |
-          # TODO: build and test your project here, and put the files you ship in dist/.
+          ./gradlew --no-daemon --console=plain :app:assembleDebug
           mkdir -p dist
-          echo "replace dist/ with your build output" > dist/PLACEHOLDER.txt
+          cp app/build/outputs/apk/debug/app-debug.apk \
+            "dist/camera2probe-${GITHUB_REF_NAME}-debug.apk"
       - name: Write SHA256SUMS.txt
         run: |
           cd dist
