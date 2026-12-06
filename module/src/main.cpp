@@ -44,7 +44,8 @@ constexpr const char *kRuntimeLibrary = "/system/lib64/libandroid_runtime.so";
 constexpr const char *kRuntimeLibrary = "/system/lib/libandroid_runtime.so";
 #endif
 
-using ReadCallback = void (*)(void *, const char *, const char *, uint32_t);
+using PropertyValueCallback = void (*)(void *, const char *, const char *, uint32_t);
+using ReadCallback = void (*)(const prop_info *, PropertyValueCallback, void *);
 
 ReadCallback original_read_callback = nullptr;
 std::atomic<bool> hook_enabled{true};
@@ -94,7 +95,7 @@ bool disabled_flag_present(int module_dir_fd) {
     return faccessat(module_dir_fd, kDisableFile, F_OK, 0) == 0;
 }
 
-void hook_read_callback(const prop_info *info, ReadCallback callback, void *cookie) {
+void hook_read_callback(const prop_info *info, PropertyValueCallback callback, void *cookie) {
     if (hook_enabled.load(std::memory_order_relaxed) &&
         info != nullptr && callback != nullptr) {
         const prop_info *aux = __system_property_find(kAuxProperty);
