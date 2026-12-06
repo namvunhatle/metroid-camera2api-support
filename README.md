@@ -14,8 +14,8 @@ camera ID** of an Android device.
 | LEVEL_3 requirement matrix (CDD + Camera2 CTS) | first version in [docs/LEVEL3-REQUIREMENTS.md](docs/LEVEL3-REQUIREMENTS.md) |
 | Probe app: every camera ID and physical ID to JSON | implemented in `app/`; built by `scripts/ci.sh` |
 | Target device | Nothing Phone (3), SM8735, Nothing OS 5.0 (Android 17 / API 37), rooted |
-| On-device audit | blocked until the phone is connected over adb |
-| Override path (vendor metadata, device tree, module) | undecided — follows from the audit |
+| On-device audit | stock baseline in [audit/REPORT.md](audit/REPORT.md): 5 HAL cameras, all LEVEL_3; apps see 2, aux cameras hidden |
+| Override path (vendor metadata, device tree, module) | `vendor.camera.aux.packagelist` is the likely gate; needs root to test |
 | Validation (CTS camera classes, third-party probes) | not started |
 | Tests | `scripts/ci.sh` runs on every push and pull request |
 
