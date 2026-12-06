@@ -1,6 +1,6 @@
 id=camera-aux-unlock
 name=Camera Aux Unlock
-version=0.1.1
-versionCode=2
+version=0.1.2
+versionCode=3
 author=namvunhatle
-description=Expose the hidden Camera2 cameras (ultrawide, tele, logical) to every app on Nothing OS.
+description=Expose every Camera2 camera on Nothing OS and make the logical multi-camera the first back camera.
