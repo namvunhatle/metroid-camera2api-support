@@ -12,8 +12,9 @@ camera ID** of an Android device.
 | Area | State |
 |---|---|
 | LEVEL_3 requirement matrix (CDD + Camera2 CTS) | not written yet |
-| On-device audit of every camera ID, including physical IDs | not written yet |
-| Target device | not chosen; the audit is meant to be device-agnostic |
+| Probe app: every camera ID and physical ID to JSON | implemented in `app/`; built by `scripts/ci.sh` |
+| Target device | Nothing Phone (3), SM8735, Nothing OS 3.5 (Android 15), rooted |
+| On-device audit | blocked until the phone is connected over adb |
 | Override path (vendor metadata, device tree, module) | undecided — follows from the audit |
 | Validation (`Camera2Level3Test`, third-party probes) | not started |
 | Tests | `scripts/ci.sh` runs on every push and pull request |
@@ -49,17 +50,34 @@ deliver, and the result is worse than an honest LIMITED or FULL.
 
 ## Install
 
-Nothing to install yet: the repository is a research scaffold.
+Build requirements: JDK 17 and an Android SDK with platform 35.
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+The APK is `app/build/outputs/apk/debug/app-debug.apk`. Experimental `0.x` builds are
+debug-signed; there is no release key yet.
 
 ## Usage
 
-Nothing to run yet. See the issue tracker for the first audit tasks.
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.namvunhatle.camera2probe/.MainActivity
+adb pull /sdcard/Download/camera2-<device>-<timestamp>.json
+```
+
+The app reads metadata only. It requests no permissions, opens no camera, and sends nothing
+over the network. The dump covers every ID in `CameraManager.getCameraIdList()`, the physical
+IDs behind each logical camera, all `CameraCharacteristics` keys by name, and the output
+formats and sizes from `StreamConfigurationMap`.
 
 ## Limitations
 
-- No target device yet, so there is no empirical data in this repository.
 - LEVEL_3 is declared by the vendor camera HAL. Editing metadata can change what the framework
   reports without changing what the hardware does.
+- LEVEL_3 requires RAW capture, which most sensors other than the main camera do not provide;
+  some physical IDs may only ever reach FULL.
 - Physical cameras behind a logical multi-camera are not always openable by third-party apps;
   some of the required guarantees are per logical device, not per physical ID.
 

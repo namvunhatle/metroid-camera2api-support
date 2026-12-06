@@ -11,6 +11,9 @@ scan() {
   local label="$1" pattern="$2" hits
   hits=$(grep -rInE "$pattern" . \
     --exclude-dir=.git \
+    --exclude-dir=.gradle \
+    --exclude-dir=.kotlin \
+    --exclude-dir=build \
     --exclude-dir=node_modules \
     --exclude-dir=dist \
     --exclude=ci.sh 2>/dev/null || true)
@@ -35,11 +38,13 @@ scan "personal absolute path" "/Users/[A-Za-z0-9._-]+/"
 # Keep the template's placeholder from coming back after the repository is named.
 scan "unreplaced template placeholder" "PROJECT_NAME"
 
-# --- TODO: build + test your project ---
-# Add the real commands below, for example:
-#   npm ci && npm test
-#   cargo build --locked && cargo test
-# Keep this block: CI fails if this script exits non-zero.
+# Build the probe app. Unit tests will be added with the host-side analyzer.
+if [ -x ./gradlew ]; then
+  ./gradlew --no-daemon --console=plain :app:assembleDebug
+else
+  echo "::error::gradlew is missing or not executable"
+  fail=1
+fi
 
 if [ "$fail" -ne 0 ]; then
   exit 1
