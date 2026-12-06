@@ -50,14 +50,19 @@ mv "${CA}/external-xdl-tmp" "${CA}/external/xDL"
 
 # Build our target as part of LSPlant's own CMake project, so it inherits the
 # cxx (libc++ static + std module) package that LSPlant was compiled with.
-if ! grep -q 'add_subdirectory(cameraaux)' "${JNI_DIR}/CMakeLists.txt"; then
-    cat >> "${JNI_DIR}/CMakeLists.txt" <<'EOF'
-
-# Camera Aux Unlock ART hook bridge
-enable_language(ASM)
-add_subdirectory(cameraaux)
-EOF
-fi
+python3 - "${JNI_DIR}/CMakeLists.txt" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+s = p.read_text()
+if "enable_language(ASM)" not in s:
+    if "project(lsplant)" not in s:
+        raise SystemExit("build-lsplant: project(lsplant) not found")
+    s = s.replace("project(lsplant)", "project(lsplant)\nenable_language(ASM)", 1)
+if "add_subdirectory(cameraaux)" not in s:
+    s += "\n# Camera Aux Unlock ART hook bridge\nadd_subdirectory(cameraaux)\n"
+p.write_text(s)
+PY
 
 # Only build the two ABIs the module ships; LSPlant otherwise builds five.
 python3 - "${LS}/lsplant/build.gradle.kts" <<'PY'

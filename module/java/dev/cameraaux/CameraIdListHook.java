@@ -34,7 +34,9 @@ public final class CameraIdListHook {
         Object self = args != null && args.length > 0 ? args[0] : null;
         Object result;
         try {
-            result = self != null ? backup.invoke(self) : backup.invoke();
+            // Method.invoke(Object, Object...) needs the receiver (or null for
+            // a static target); getCameraIdList() takes no further arguments.
+            result = backup.invoke(self);
         } catch (InvocationTargetException e) {
             // Preserve the original observable behaviour.
             throw e.getCause();
