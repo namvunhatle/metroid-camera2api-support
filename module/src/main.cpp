@@ -332,12 +332,34 @@ void install_camera_reorder(JNIEnv *env) {
     if (hook_class == nullptr) return;
 
     jmethodID ctor = env->GetMethodID(hook_class, "<init>", "()V");
-    jmethodID callback = env->GetMethodID(
-            hook_class, "callback", "([Ljava/lang/Object;)Ljava/lang/Object;");
     jfieldID backup_field = env->GetFieldID(
             hook_class, "backup", "Ljava/lang/reflect/Method;");
-    if (ctor == nullptr || callback == nullptr || backup_field == nullptr) {
-        LOGE("hook class is missing <init>/callback/backup");
+    if (ctor == nullptr || backup_field == nullptr) {
+        LOGE("hook class is missing <init>/backup");
+        env->ExceptionClear();
+        return;
+    }
+
+    // LSPlant needs the callback as a java.lang.reflect.Method, not a
+    // jmethodID. Ask Class.getDeclaredMethod("callback", Object[].class).
+    jclass class_class = env->FindClass("java/lang/Class");
+    jmethodID get_declared_method = env->GetMethodID(
+            class_class, "getDeclaredMethod",
+            "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;");
+    jclass object_array_class = env->FindClass("[Ljava/lang/Object;");
+    if (class_class == nullptr || get_declared_method == nullptr ||
+        object_array_class == nullptr || env->ExceptionCheck()) {
+        LOGE("cannot prepare callback reflection");
+        env->ExceptionClear();
+        return;
+    }
+    jobjectArray parameter_types = env->NewObjectArray(1, class_class, object_array_class);
+    jstring callback_name = env->NewStringUTF("callback");
+    jobject callback_method = env->CallObjectMethod(
+            hook_class, get_declared_method, callback_name, parameter_types);
+    if (callback_method == nullptr || env->ExceptionCheck()) {
+        LOGE("cannot find the callback Method");
+        env->ExceptionDescribe();
         env->ExceptionClear();
         return;
     }
@@ -350,7 +372,7 @@ void install_camera_reorder(JNIEnv *env) {
         return;
     }
 
-    jobject backup = hook_install(env, target, hooker, callback);
+    jobject backup = hook_install(env, target, hooker, callback_method);
     if (env->ExceptionCheck()) {
         LOGE("ART hook installation raised a Java exception");
         env->ExceptionDescribe();
