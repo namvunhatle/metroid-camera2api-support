@@ -104,8 +104,19 @@ object CameraProbe {
         for (format in map.outputFormats) {
             formats.put(format.toString(), sizesJson(map.getOutputSizes(format)))
         }
+
+        val inputs = JSONObject()
+        for (format in map.inputFormats ?: IntArray(0)) {
+            val validOutputs = map.getValidOutputFormatsForInput(format)
+                ?.map { it.toString() } ?: emptyList<String>()
+            inputs.put(format.toString(), JSONObject()
+                .put("sizes", sizesJson(map.getInputSizes(format)))
+                .put("validOutputFormats", JSONArray(validOutputs)))
+        }
+
         return JSONObject()
             .put("outputFormats", formats)
+            .put("inputFormats", inputs)
             .put("highSpeedVideoSizes", sizesJson(map.highSpeedVideoSizes))
             .put("highSpeedVideoFpsRanges", toJson(map.highSpeedVideoFpsRanges))
     }
