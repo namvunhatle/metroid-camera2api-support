@@ -1,0 +1,69 @@
+name: module
+
+on:
+  push:
+    paths:
+      - "module/**"
+      - ".github/workflows/module.yml"
+  pull_request:
+    paths:
+      - "module/**"
+      - ".github/workflows/module.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: module-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Locate NDK
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          NDK="${ANDROID_NDK_HOME:-}"
+          if [ -z "$NDK" ]; then
+            NDK=$(ls -d "$SDK_ROOT"/ndk/* 2>/dev/null | sort -V | tail -1 || true)
+          fi
+          if [ -z "$NDK" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.2.12479018" >/dev/null
+            NDK="$SDK_ROOT/ndk/27.2.12479018"
+          fi
+          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+          echo "Using NDK: $NDK"
+
+      - name: Build both ABIs
+        run: |
+          for abi in arm64-v8a armeabi-v7a; do
+            cmake -S module -B "module/build-$abi" \
+              -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI="$abi" \
+              -DANDROID_PLATFORM=android-29 \
+              -DCMAKE_BUILD_TYPE=Release
+            cmake --build "module/build-$abi" --parallel
+          done
+
+      - name: Package module zip
+        run: |
+          mkdir -p pkg/zygisk
+          cp module/build-arm64-v8a/libcamera_aux_unlock.so pkg/zygisk/arm64-v8a.so
+          cp module/build-armeabi-v7a/libcamera_aux_unlock.so pkg/zygisk/armeabi-v7a.so
+          cp module/module.prop pkg/module.prop
+          cp module/README.md pkg/README.md
+          cp module/LICENSE pkg/LICENSE
+          (cd pkg && zip -r ../camera-aux-unlock.zip .)
+          sha256sum camera-aux-unlock.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: camera-aux-unlock
+          path: |
+            camera-aux-unlock.zip
+            SHA256SUMS.txt
