@@ -38,11 +38,26 @@ scan "personal absolute path" "/Users/[A-Za-z0-9._-]+/"
 # Keep the template's placeholder from coming back after the repository is named.
 scan "unreplaced template placeholder" "PROJECT_NAME"
 
-# Build the probe app. Unit tests will be added with the host-side analyzer.
+# Build the probe app.
 if [ -x ./gradlew ]; then
   ./gradlew --no-daemon --console=plain :app:assembleDebug
 else
   echo "::error::gradlew is missing or not executable"
+  fail=1
+fi
+
+# Host-side analyzer: unit tests plus one run over the committed stock dump.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 -m unittest discover -s tools/tests -v; then
+    echo "::error::host-side analyzer unit tests failed"
+    fail=1
+  fi
+  if ! python3 tools/analyze.py audit/2026-12-07-nothing-phone-3-stock.json; then
+    echo "::error::analyzer found a failed LEVEL_3 requirement in the stock dump"
+    fail=1
+  fi
+else
+  echo "::error::python3 is missing"
   fail=1
 fi
 
