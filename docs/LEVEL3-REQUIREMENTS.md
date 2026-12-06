@@ -3,14 +3,16 @@
 What a camera ID must actually provide to report `INFO_SUPPORTED_HARDWARE_LEVEL_3`, and how this
 project proves it from the probe dump.
 
-Status: first version, sourced from the Android 15 framework source
-(`android-15.0.0_r1`), the API reference and the Android 15 CDD. Every row names its source.
+Status: first version, sourced from the Android 17 framework source
+(`android-17.0.0_r1`), the API reference and the Android 17 CDD, for a Nothing OS 5.0
+(Android 17, API 37) device. The level definitions are unchanged from Android 15; every row
+names its source.
 Where the public sources do not give a numeric bound, the row links to the key that defines it
 instead of inventing one.
 
 ## Level values as reported
 
-From `CameraMetadata.java` (Android 15). The values are not ordered below `LEVEL_3`, so compare
+From `CameraMetadata.java` (Android 17). The values are not ordered below `LEVEL_3`, so compare
 levels by the sequence `LEGACY < LIMITED < FULL < LEVEL_3`, never by integer.
 
 | Constant | Value | Meaning |
@@ -77,6 +79,11 @@ levels by the sequence `LEGACY < LIMITED < FULL < LEVEL_3`, never by integer.
 Because RAW requires a Bayer sensor, a camera ID without one cannot legitimately report
 `LEVEL_3`. This is the first constraint to check on the physical IDs of a device.
 
+CDD 17 also ties the level to the declared Media Performance Class for primary cameras
+(`[7.5/H-1-3]`): a device must meet the level required for the MPC level it reports. The
+per-level definitions still come from the SDK; the CDD itself only requires truthful reporting
+(`[C-0-7]`, `[C-0-8]`).
+
 ## Guaranteed stream configurations
 
 Sizes mean "the listed size or anything smaller from `getOutputSizes` for that target".
@@ -123,7 +130,7 @@ The FULL, LIMITED, LEGACY, RAW and BURST tables are inherited; they are quoted i
    the validation stage (issue #5). Characteristics alone cannot prove that a guarantee is
    delivered.
 
-Note on CTS: Android 13, 14 and 15 CTS do not contain a `Camera2Level3Test` class. The level
+Note on CTS: Android 13, 14, 15 and 17 CTS do not contain a `Camera2Level3Test` class. The level
 guarantees are spread across several camera CTS classes (for example `StaticMetadataTest`,
 `BurstCaptureTest`, `ReprocessCaptureTest`, `StillCaptureTest`, `CaptureRequestTest`,
 `CaptureResultTest`). Issue #5 pins down which ones to run on the device.
@@ -131,10 +138,10 @@ guarantees are spread across several camera CTS classes (for example `StaticMeta
 ## Sources
 
 - `INFO_SUPPORTED_HARDWARE_LEVEL_*` javadoc and capability definitions:
-  https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/core/java/android/hardware/camera2/CameraMetadata.java
+  https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/core/java/android/hardware/camera2/CameraMetadata.java
 - Camera2 API reference, `CameraCharacteristics`:
   https://developer.android.com/reference/android/hardware/camera2/CameraCharacteristics
 - Guaranteed stream configuration tables:
   https://developer.android.com/reference/android/hardware/camera2/CameraDevice#level-3-additional-guaranteed-configurations
-- Android 15 CDD, camera section 7.5.4:
-  https://source.android.com/docs/compatibility/15/android-15-cdd
+- Android 17 CDD, camera section 7.5.4:
+  https://source.android.com/docs/compatibility/17/android-17-cdd

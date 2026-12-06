@@ -13,7 +13,7 @@ camera ID** of an Android device.
 |---|---|
 | LEVEL_3 requirement matrix (CDD + Camera2 CTS) | first version in [docs/LEVEL3-REQUIREMENTS.md](docs/LEVEL3-REQUIREMENTS.md) |
 | Probe app: every camera ID and physical ID to JSON | implemented in `app/`; built by `scripts/ci.sh` |
-| Target device | Nothing Phone (3), SM8735, Nothing OS 3.5 (Android 15), rooted |
+| Target device | Nothing Phone (3), SM8735, Nothing OS 5.0 (Android 17 / API 37), rooted |
 | On-device audit | blocked until the phone is connected over adb |
 | Override path (vendor metadata, device tree, module) | undecided — follows from the audit |
 | Validation (CTS camera classes, third-party probes) | not started |
@@ -75,6 +75,8 @@ formats and sizes from `StreamConfigurationMap`.
 
 ## Limitations
 
+- The probe app compiles against API 35 with AGP 8.7 (the pinned toolchain); it runs on
+  Android 17 and only uses Camera2 APIs available since API 29.
 - LEVEL_3 is declared by the vendor camera HAL. Editing metadata can change what the framework
   reports without changing what the hardware does.
 - LEVEL_3 requires RAW capture, which most sensors other than the main camera do not provide;
