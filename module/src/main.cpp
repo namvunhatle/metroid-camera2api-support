@@ -95,13 +95,29 @@ bool disabled_flag_present(int module_dir_fd) {
     return faccessat(module_dir_fd, kDisableFile, F_OK, 0) == 0;
 }
 
+bool is_special_process(const std::string &name) {
+    return name == "zygote64" || name == "zygote" || name == "usap64" ||
+           name == "usap32" || name.empty();
+}
+
+std::string current_package_name() {
+    std::string package = package_from_cmdline();
+    if (is_special_process(package)) package.clear();
+    return package;
+}
+
 void hook_read_callback(const prop_info *info, PropertyValueCallback callback, void *cookie) {
     if (hook_enabled.load(std::memory_order_relaxed) &&
         info != nullptr && callback != nullptr) {
         const prop_info *aux = __system_property_find(kAuxProperty);
         if (aux != nullptr && aux == info) {
-            const std::string &package = process_package;
+            std::string package = current_package_name();
+            if (package.empty()) package = process_package;
             if (!package.empty()) {
+                static std::atomic<bool> logged{false};
+                if (!logged.exchange(true)) {
+                    LOGI("intercepting aux property for %s", package.c_str());
+                }
                 callback(cookie, kAuxProperty, package.c_str(), 0);
                 return;
             }
@@ -144,12 +160,11 @@ public:
     }
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs *args) override {
-        const std::string from_activity_thread = package_from_activity_thread(env);
-        if (!from_activity_thread.empty()) {
-            process_package = from_activity_thread;
-        } else if (process_package.empty()) {
-            process_package = package_from_cmdline();
-        }
+        std::string package = package_from_activity_thread(env);
+        if (is_special_process(package)) package = package_from_cmdline();
+        if (is_special_process(package)) package.clear();
+        if (!package.empty()) process_package = package;
+        LOGI("postAppSpecialize: %s", process_package.c_str());
     }
 
 private:
