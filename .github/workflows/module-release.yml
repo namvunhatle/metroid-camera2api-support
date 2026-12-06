@@ -61,10 +61,11 @@ jobs:
         run: |
           TAG="${{ inputs.tag }}"
           if [ -z "$TAG" ]; then TAG="${GITHUB_REF_NAME}"; fi
+          TITLE="Camera Aux Unlock ${TAG#camera-aux-unlock-}"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
-              --title "Camera Aux Unlock $TAG" \
-              --notes "KernelSU + ZygiskNext module. Install camera-aux-unlock.zip in KernelSU Manager, then reboot. See module/README.md for the toggle and caveats." \
+              --title "$TITLE" \
+              --notes "KernelSU + ZygiskNext module. Install camera-aux-unlock.zip in KernelSU Manager, then reboot. See module/README.md for the toggle and caveats. Fixes package detection in USAP/ReZygisk processes." \
               --prerelease
           fi
           gh release upload "$TAG" camera-aux-unlock.zip SHA256SUMS.txt --clobber
