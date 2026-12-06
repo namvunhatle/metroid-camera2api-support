@@ -13,7 +13,6 @@
 #include <jni.h>
 
 #include <atomic>
-#include <exception>
 #include <functional>
 #include <mutex>
 #include <string>
@@ -102,23 +101,18 @@ extern "C" {
         return false;
     }
 
-    lsplant::InitInfo info{
-        .inline_hooker = InlineHooker,
-        .inline_unhooker = InlineUnhooker,
-        .art_symbol_resolver =
-            [art](std::string_view symbol) { return ArtResolve(art, symbol, false); },
-        .art_symbol_prefix_resolver =
-            [art](std::string_view symbol) { return ArtResolve(art, symbol, true); },
-    };
+    // LSPlant is built with -fno-exceptions and -fno-rtti; fill the struct
+    // field by field so every default initializer is honoured and no
+    // missing-designated-initializer diagnostic can fire.
+    lsplant::InitInfo info{};
+    info.inline_hooker = InlineHooker;
+    info.inline_unhooker = InlineUnhooker;
+    info.art_symbol_resolver =
+        [art](std::string_view symbol) { return ArtResolve(art, symbol, false); };
+    info.art_symbol_prefix_resolver =
+        [art](std::string_view symbol) { return ArtResolve(art, symbol, true); };
 
-    bool ok = false;
-    try {
-        ok = lsplant::Init(env, info);
-    } catch (const std::exception &e) {
-        LOGE("lsplant::Init threw: %s", e.what());
-    } catch (...) {
-        LOGE("lsplant::Init threw an unknown exception");
-    }
+    const bool ok = lsplant::Init(env, info);
     if (!ok) {
         LOGE("lsplant::Init failed");
         state.store(-1, std::memory_order_release);
@@ -139,14 +133,7 @@ extern "C" {
         LOGE("lsplant::Hook: null argument");
         return nullptr;
     }
-    jobject backup = nullptr;
-    try {
-        backup = lsplant::Hook(env, target_method, hooker_object, callback_method);
-    } catch (const std::exception &e) {
-        LOGE("lsplant::Hook threw: %s", e.what());
-    } catch (...) {
-        LOGE("lsplant::Hook threw an unknown exception");
-    }
+    jobject backup = lsplant::Hook(env, target_method, hooker_object, callback_method);
     if (backup == nullptr) {
         LOGE("lsplant::Hook failed");
     } else {

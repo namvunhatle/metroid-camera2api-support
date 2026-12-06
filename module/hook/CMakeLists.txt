@@ -52,7 +52,11 @@ target_compile_options(cameraaux_hook PRIVATE
         -fvisibility=hidden
         -Wall
         -Wextra
-        -Wno-unused-parameter)
+        -Wno-unused-parameter
+        # LSPlant's cxx package injects -Werror; xDL's clang-only pragmas and
+        # upstream C sources must not break the build over warnings.
+        -Wno-error
+        -Wno-unknown-pragmas)
 
 # lsplant_static carries dex_builder_static and cxx::cxx (libc++ static).
 target_link_libraries(cameraaux_hook PRIVATE lsplant_static log z dl)

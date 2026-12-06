@@ -79,7 +79,32 @@ replacement = (
 )
 if needle not in s:
     raise SystemExit("build-lsplant: cannot patch lsplant/build.gradle.kts")
-p.write_text(s.replace(needle, replacement))
+s = s.replace(needle, replacement)
+
+# assembleStandalone resolves the native build through the release CMake
+# variant, which otherwise gets the shared-runtime arguments. Force the
+# self-contained (static libc++) configuration for both release and standalone.
+release_old = (
+    '            "debug", "release" -> {\n'
+    '                arguments += "-DANDROID_STL=c++_shared"\n'
+    '                arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"\n'
+    '            }'
+)
+release_new = (
+    '            "debug", "release" -> {\n'
+    '                arguments += "-DANDROID_STL=none"\n'
+    '                arguments += "-DLSPLANT_STANDALONE=ON"\n'
+    '                arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"\n'
+    '            }'
+)
+if release_old not in s:
+    raise SystemExit("build-lsplant: cannot patch LSPlant release CMake args")
+s = s.replace(release_old, release_new)
+
+# Our target and the vendored C sources are not warning-free under every NDK;
+# keep the upstream -Werror out of this build.
+s = s.replace('            "-Werror",\n', '')
+p.write_text(s)
 PY
 
 echo "::group::Build LSPlant + bridge"
