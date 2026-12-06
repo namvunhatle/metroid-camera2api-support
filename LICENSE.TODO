@@ -1,0 +1,8 @@
+Choose a license before the first public release.
+
+Options: MIT or Apache-2.0 for permissive use, GPL-3.0 to require derivatives to stay open.
+If you copy or vendor upstream code, keep that project's license and attribution (see
+"Credits & upstream licenses" in README.md).
+
+Write the chosen license to LICENSE, delete this file, and mention the license in CONTRIBUTING.md.
+See also docs/USING-THIS-TEMPLATE.md.
