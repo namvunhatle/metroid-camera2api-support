@@ -3,4 +3,5 @@
     <string name="action_dump">Dump cameras</string>
     <string name="status_idle">Ready.</string>
     <string name="status_dumping">Reading camera characteristics…</string>
+    <string name="status_permission">Camera permission is needed to read a few metadata keys. No camera is opened.</string>
 </resources>

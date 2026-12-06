@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- The probe only reads metadata; it requests no permissions and no network. -->
+    <!-- The probe only reads metadata. CAMERA is needed for a few characteristics keys and for
+         the physical camera IDs; the camera itself is never opened. No network permission. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
     <application
         android:allowBackup="false"
         android:label="@string/app_name"
