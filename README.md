@@ -11,12 +11,12 @@ camera ID** of an Android device.
 
 | Area | State |
 |---|---|
-| LEVEL_3 requirement matrix (CDD + Camera2 CTS) | not written yet |
+| LEVEL_3 requirement matrix (CDD + Camera2 CTS) | first version in [docs/LEVEL3-REQUIREMENTS.md](docs/LEVEL3-REQUIREMENTS.md) |
 | Probe app: every camera ID and physical ID to JSON | implemented in `app/`; built by `scripts/ci.sh` |
-| Target device | Nothing Phone (3), SM8735, Nothing OS 3.5 (Android 15), rooted |
+| Target device | Nothing Phone (3), SM8735, Nothing OS 5.0 (Android 17 / API 37), rooted |
 | On-device audit | blocked until the phone is connected over adb |
 | Override path (vendor metadata, device tree, module) | undecided — follows from the audit |
-| Validation (`Camera2Level3Test`, third-party probes) | not started |
+| Validation (CTS camera classes, third-party probes) | not started |
 | Tests | `scripts/ci.sh` runs on every push and pull request |
 
 ## Goal
@@ -28,10 +28,11 @@ deliver, and the result is worse than an honest LIMITED or FULL.
 
 ## Approach (provisional)
 
-1. Encode the LEVEL_3 requirements as a checklist, citing the Android CDD and the
-   `Camera2Level3Test` CTS package. The public API docs only summarise the level
-   (FULL plus RAW capture and additional stream configurations); the checklist has to come
-   from the compatibility definition and CTS.
+1. Encode the LEVEL_3 requirements as a checklist from the Android CDD, the framework source
+   and the API reference. The public API docs only summarise the level (FULL plus YUV
+   reprocessing, RAW capture and additional stream configurations); the exact capabilities and
+   stream tables live in the framework javadoc and the `CameraDevice` reference. Modern CTS has
+   no single `Camera2Level3Test` class; the guarantees are spread across several camera tests.
 2. Dump every camera ID's static characteristics, `CameraManager.getPhysicalCameraIds()`,
    openable formats and `dumpsys media.camera` output from a real device.
 3. Diff the dump against the checklist. Classify every gap as metadata-only, vendor HAL
@@ -74,6 +75,8 @@ formats and sizes from `StreamConfigurationMap`.
 
 ## Limitations
 
+- The probe app compiles against API 35 with AGP 8.7 (the pinned toolchain); it runs on
+  Android 17 and only uses Camera2 APIs available since API 29.
 - LEVEL_3 is declared by the vendor camera HAL. Editing metadata can change what the framework
   reports without changing what the hardware does.
 - LEVEL_3 requires RAW capture, which most sensors other than the main camera do not provide;
