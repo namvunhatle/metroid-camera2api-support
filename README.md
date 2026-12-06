@@ -16,8 +16,9 @@ camera ID** of an Android device.
 | Target device | Nothing Phone (3), SM8735, Nothing OS 5.0 (Android 17 / API 37), rooted |
 | On-device audit | stock baseline in [audit/REPORT.md](audit/REPORT.md): 5 HAL cameras, all LEVEL_3; apps see 2, aux cameras hidden |
 | Override path (vendor metadata, device tree, module) | `vendor.camera.aux.packagelist` is the likely gate; needs root to test |
+| Host-side analyzer (F1-F6, L1-L4) | `tools/analyze.py` reads a probe dump and prints pass/fail/unknown per camera ID; tests in `tools/tests/` |
 | Validation (CTS camera classes, third-party probes) | not started |
-| Tests | `scripts/ci.sh` runs on every push and pull request |
+| Tests | `scripts/ci.sh` runs the analyzer unit tests and one analysis on every push and pull request |
 
 ## Goal
 
@@ -67,6 +68,18 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.namvunhatle.camera2probe/.MainActivity
 adb pull /sdcard/Download/camera2-<device>-<timestamp>.json
 ```
+
+Analyze a dump (default: the committed stock audit) with the standard-library host tool:
+
+```bash
+python3 tools/analyze.py [dump.json]        # table per camera ID
+python3 tools/analyze.py --json dump.json   # machine-readable
+python3 tools/analyze.py --help
+```
+
+The analyzer exits `1` when at least one requirement is contradicted and `0` when every row is
+`pass` or `unknown`; `unknown` means the dump lacks the key or the physical ID is not accessible.
+
 
 The app reads metadata only. It requests only `CAMERA`, for the characteristics keys that are
 permission-gated; it never opens a camera and sends nothing over the network. The dump covers
