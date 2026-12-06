@@ -1,0 +1,1355 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-07T03:18:06+07:00",
+  "device": {
+    "manufacturer": "Nothing",
+    "model": "A024",
+    "device": "Metroid",
+    "sdkInt": 37,
+    "release": "17",
+    "fingerprint": "Nothing\/Metroid\/Metroid:17\/CQ2A.260522.002-CP2A.260605.016\/2609242115:user\/release-keys"
+  },
+  "cameraIds": [
+    "0",
+    "1"
+  ],
+  "cameras": [
+    {
+      "id": "0",
+      "physicalCameraIds": [],
+      "capabilities": [
+        0,
+        9,
+        3,
+        7,
+        4,
+        5,
+        1,
+        6,
+        2,
+        19,
+        18,
+        20
+      ],
+      "streamConfigurations": {
+        "outputFormats": {
+          "32": [
+            "4096x3072",
+            "4096x2304"
+          ],
+          "256": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440"
+          ],
+          "34": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "35": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "36": [
+            "4096x3072",
+            "4096x2304"
+          ],
+          "37": [
+            "4096x3072",
+            "4096x2304"
+          ],
+          "54": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "1212500294": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "4101": [
+            "4096x3072",
+            "4096x2304",
+            "3072x3072",
+            "4096x2160",
+            "3840x2160",
+            "3280x2464",
+            "4096x1844",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ]
+        },
+        "inputFormats": {
+          "34": {
+            "sizes": [
+              "4096x3072",
+              "4096x2304",
+              "3072x3072",
+              "4096x2160",
+              "3840x2160",
+              "3280x2464",
+              "4096x1844",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          },
+          "35": {
+            "sizes": [
+              "4096x3072",
+              "4096x2304",
+              "3072x3072",
+              "4096x2160",
+              "3840x2160",
+              "3280x2464",
+              "4096x1844",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          },
+          "54": {
+            "sizes": [
+              "4096x3072",
+              "4096x2304",
+              "3072x3072",
+              "4096x2160",
+              "3840x2160",
+              "3280x2464",
+              "4096x1844",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          }
+        },
+        "highSpeedVideoSizes": [
+          "3840x2160",
+          "1280x720",
+          "720x480",
+          "640x480",
+          "1920x1080"
+        ],
+        "highSpeedVideoFpsRanges": [
+          "120..120",
+          "240..240",
+          "30..240",
+          "60..240",
+          "30..120",
+          "60..120"
+        ]
+      },
+      "characteristics": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.colorCorrection.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "android.control.aeAvailablePriorityModes": [
+          0
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          "15..15",
+          "15..24",
+          "24..24",
+          "15..30",
+          "30..30"
+        ],
+        "android.control.aeCompensationRange": "-12..12",
+        "android.control.aeCompensationStep": "1\/6",
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "android.control.availableEffects": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          7,
+          6
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-8.000000)",
+          "(mode:1, maxStreamingSize:1920 x 1080, zoomRatio: 1.000000-10.000000)",
+          "(mode:2, maxStreamingSize:4096 x 2160, zoomRatio: 1.000000-10.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.availableSceneModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "android.control.availableSettingsOverrides": [
+          0
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.awbAvailableModes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.lowLightBoostInfoLuminanceRange": "0.5..10.0",
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 1,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": "100..3199",
+        "android.control.zoomRatioRange": "1.0..8.0",
+        "android.edge.availableEdgeModes": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "android.flash.info.available": true,
+        "android.flash.info.strengthDefaultLevel": 8,
+        "android.flash.info.strengthMaximumLevel": 10,
+        "android.flash.singleStrengthDefaultLevel": 5,
+        "android.flash.singleStrengthMaxLevel": 5,
+        "android.flash.torchStrengthDefaultLevel": 5,
+        "android.flash.torchStrengthMaxLevel": 5,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.deviceType": 0,
+        "android.info.sessionConfigurationQueryVersion": 34,
+        "android.info.supportedHardwareLevel": 3,
+        "android.jpeg.availableThumbnailSizes": [
+          "0x0",
+          "176x144",
+          "240x144",
+          "256x144",
+          "240x160",
+          "256x154",
+          "246x184",
+          "240x240",
+          "320x240"
+        ],
+        "android.lens.distortion": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "android.lens.distortionMaximumResolution": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "android.lens.facing": 1,
+        "android.lens.info.availableApertures": [
+          1.68
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          6.57
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.093175694,
+        "android.lens.info.minimumFocusDistance": 8.333333,
+        "android.lens.intrinsicCalibration": [
+          2744.3608,
+          2744.361,
+          2048,
+          1536,
+          0
+        ],
+        "android.lens.intrinsicCalibrationMaximumResolution": [
+          5488.7217,
+          5488.722,
+          4096,
+          3072,
+          0
+        ],
+        "android.lens.poseReference": 0,
+        "android.lens.poseRotation": [
+          0,
+          1,
+          0,
+          -4.371139E-8
+        ],
+        "android.lens.poseTranslation": [
+          0,
+          0,
+          0
+        ],
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          9,
+          3,
+          7,
+          4,
+          5,
+          1,
+          6,
+          2,
+          19,
+          18,
+          20
+        ],
+        "android.request.availableColorSpaceProfiles": "android.hardware.camera2.params.ColorSpaceProfiles@21608d6",
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@5972757",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 2,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": "8",
+        "android.request.recommendedTenBitDynamicRangeProfile": 2,
+        "android.scaler.availableMaxDigitalZoom": 8,
+        "android.scaler.availableRotateAndCropModes": [
+          0
+        ],
+        "android.scaler.availableStreamUseCases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          65536,
+          65537,
+          65538,
+          65539,
+          65540
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryConcurrentStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@ef921d1b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a4551964",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2b5b9634",
+          "android.hardware.camera2.params.MandatoryStreamCombination@517b213e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa054695",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b0514b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d094b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22f06517",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1b046517"
+        ],
+        "android.scaler.mandatoryPreviewStabilizationOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@f720d67d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb74d67d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f8867723",
+          "android.hardware.camera2.params.MandatoryStreamCombination@407c6c29",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4cc283b2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7cb62e80",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3a0b269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@20af269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b9fb269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b3a7269e"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@4055127a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e55eb8dd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8b8e74cb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5685b6c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@be7a2a54",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3bdaf989",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb620f27",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d385cdc7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f38fe3b1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@91d3bc40",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ad00dd90",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a66ee24e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@92ca713",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4b34b46e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@83210f53",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b82acf75",
+          "android.hardware.camera2.params.MandatoryStreamCombination@76ce9910",
+          "android.hardware.camera2.params.MandatoryStreamCombination@83f1cbfe",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6da10f53",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7faacf75",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2c4e9910",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9571cbfe",
+          "android.hardware.camera2.params.MandatoryStreamCombination@664f260",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cf05a559",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2c163db7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f3e59d8b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2384cab2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2c4915f7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@875a5fca",
+          "android.hardware.camera2.params.MandatoryStreamCombination@899b97c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b7f423d7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@262c461d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b965a3c6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@54a30d8b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dc7f5a89",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c3a533cb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c1dd700a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5dac461d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@abff5a89",
+          "android.hardware.camera2.params.MandatoryStreamCombination@45a4a949",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c4e8569",
+          "android.hardware.camera2.params.MandatoryStreamCombination@67581ce8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f633d40b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6a223622",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8d89dbaa",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c4bce012",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8e47fdc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5d679cc9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@992d74cc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@45b7989f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@255be9c5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ef2c2d2d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@66e79cc9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@90ad74cc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7337989f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2fdbe9c5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e6ac2d2d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6752338a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@431bf358",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b068c1f1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@639792fc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c9e8c1f1"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@4055127a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@154274cb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ad7a2313",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d8b2124b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f693cd0e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4c624d33",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d0c76d5d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ce76bbce"
+        ],
+        "android.scaler.mandatoryUseCaseStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@8e99a0a8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4836aff0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1f7d4015",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d481ea1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@703f3019",
+          "android.hardware.camera2.params.MandatoryStreamCombination@aec6aef1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4b9616e8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e4cbe032",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1012e5dc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa75533a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@41c41667",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3d84f543",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cd0b4f96",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9930c3da",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d3a43a69",
+          "android.hardware.camera2.params.MandatoryStreamCombination@421bce7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7840a449",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d5c8ce3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@192eff53",
+          "android.hardware.camera2.params.MandatoryStreamCombination@89765495",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a0bff37d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ffea5595",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e5e6cf09",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b062aa4b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5eaf175b"
+        ],
+        "android.scaler.streamConfigurationMap": "StreamConfiguration(Outputs([w:4096, h:3072, format:RAW_SENSOR(32), min_duration:33333333, stall:0], [w:4096, h:2304, format:RAW_SENSOR(32), min_duration:33333333, stall:0], [w:4096, h:3072, format:JPEG(256), min_duration:33333333, stall:81788928], [w:4096, h:2304, format:JPEG(256), min_duration:33333333, stall:61341696], [w:3072, h:3072, format:JPEG(256), min_duration:33333333, stall:61341696], [w:4096, h:2160, format:JPEG(256), min_duration:33333333, stall:57507840], [w:3840, h:2160, format:JPEG(256), min_duration:33333333, stall:53913600], [w:3280, h:2464, format:JPEG(256), min_duration:33333333, stall:52532480], [w:4096, h:1844, format:JPEG(256), min_duration:33333333, stall:49094656], [w:3280, h:1846, format:JPEG(256), min_duration:33333333, stall:39356720], [w:2560, h:1920, format:JPEG(256), min_duration:33333333, stall:31948800], [w:2400, h:1800, format:JPEG(256), min_duration:33333333, stall:28080000], [w:1920, h:1440, format:JPEG(256), min_duration:33333333, stall:17971200], [w:2400, h:1080, format:JPEG(256), min_duration:33333333, stall:16848000], [w:1920, h:1080, format:JPEG(256), min_duration:16666666, stall:13478400], [w:1440, h:1440, format:JPEG(256), min_duration:33333333, stall:13478400], [w:4096, h:3072, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4096, h:2304, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3072, h:3072, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4096, h:2160, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3840, h:2160, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3280, h:2464, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4096, h:1844, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3280, h:1846, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2560, h:1920, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2400, h:1800, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1920, h:1440, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2400, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1920, h:1080, format:PRIVATE(34), min_duration:16666666, stall:0], [w:1440, h:1440, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1600, h:1200, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1440, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1280, h:960, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1080, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1600, h:720, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1280, h:720, format:PRIVATE(34), min_duration:16666666, stall:0], [w:800, h:600, format:PRIVATE(34), min_duration:33333333, stall:0], [w:720, h:480, format:PRIVATE(34), min_duration:33333333, stall:0], [w:640, h:480, format:PRIVATE(34), min_duration:33333333, stall:0], [w:352, h:288, format:PRIVATE(34), min_duration:33333333, stall:0], [w:320, h:240, format:PRIVATE(34), min_duration:33333333, stall:0], [w:176, h:144, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4096, h:3072, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4096, h:2304, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3072, h:3072, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4096, h:2160, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3840, h:2160, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3280, h:2464, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4096, h:1844, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3280, h:1846, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2560, h:1920, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2400, h:1800, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1920, h:1440, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2400, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1920, h:1080, format:YUV_420_888(35), min_duration:16666666, stall:0], [w:1440, h:1440, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1600, h:1200, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1440, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1280, h:960, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1080, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1600, h:720, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1280, h:720, format:YUV_420_888(35), min_duration:16666666, stall:0], [w:800, h:600, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:720, h:480, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:640, h:480, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:352, h:288, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:320, h:240, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:176, h:144, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4096, h:3072, format:RAW_PRIVATE(36), min_duration:33333333, stall:0], [w:4096, h:2304, format:RAW_PRIVATE(36), min_duration:33333333, stall:0], [w:4096, h:3072, format:RAW10(37), min_duration:33333333, stall:0], [w:4096, h:2304, format:RAW10(37), min_duration:33333333, stall:0], [w:4096, h:3072, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4096, h:2304, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3072, h:3072, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4096, h:2160, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3840, h:2160, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3280, h:2464, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4096, h:1844, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3280, h:1846, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2560, h:1920, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2400, h:1800, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1920, h:1440, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2400, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1920, h:1080, format:UNKNOWN(54), min_duration:16666666, stall:0], [w:1440, h:1440, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1600, h:1200, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1440, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1280, h:960, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1080, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1600, h:720, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1280, h:720, format:UNKNOWN(54), min_duration:16666666, stall:0], [w:800, h:600, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:720, h:480, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:640, h:480, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:352, h:288, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:320, h:240, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:176, h:144, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4096, h:3072, format:HEIC(1212500294), min_duration:33333333, stall:731428544], [w:4096, h:2304, format:HEIC(1212500294), min_duration:33333333, stall:548571456], [w:3072, h:3072, format:HEIC(1212500294), min_duration:33333333, stall:548571456], [w:4096, h:2160, format:HEIC(1212500294), min_duration:33333333, stall:514285728], [w:3840, h:2160, format:HEIC(1212500294), min_duration:33333333, stall:482142880], [w:3280, h:2464, format:HEIC(1212500294), min_duration:33333333, stall:469791648], [w:4096, h:1844, format:HEIC(1212500294), min_duration:33333333, stall:439047616], [w:3280, h:1846, format:HEIC(1212500294), min_duration:33333333, stall:351962432], [w:2560, h:1920, format:HEIC(1212500294), min_duration:33333333, stall:285714272], [w:2400, h:1800, format:HEIC(1212500294), min_duration:33333333, stall:251116064], [w:1920, h:1440, format:HEIC(1212500294), min_duration:33333333, stall:160714272], [w:2400, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:150669648], [w:1920, h:1080, format:HEIC(1212500294), min_duration:16666666, stall:120535720], [w:1440, h:1440, format:HEIC(1212500294), min_duration:33333333, stall:120535720], [w:1600, h:1200, format:HEIC(1212500294), min_duration:33333333, stall:111607144], [w:1440, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:90401784], [w:1280, h:960, format:HEIC(1212500294), min_duration:33333333, stall:71428568], [w:1080, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:67801336], [w:1600, h:720, format:HEIC(1212500294), min_duration:33333333, stall:66964288], [w:1280, h:720, format:HEIC(1212500294), min_duration:16666666, stall:53571428], [w:800, h:600, format:HEIC(1212500294), min_duration:33333333, stall:27901786], [w:720, h:480, format:HEIC(1212500294), min_duration:33333333, stall:20089284], [w:640, h:480, format:HEIC(1212500294), min_duration:33333333, stall:17857142], [w:352, h:288, format:HEIC(1212500294), min_duration:33333333, stall:5892857], [w:320, h:240, format:HEIC(1212500294), min_duration:33333333, stall:4464285], [w:176, h:144, format:HEIC(1212500294), min_duration:33333333, stall:1473214], [w:4096, h:3072, format:JPEG\/R(4101), min_duration:33333333, stall:81788928], [w:4096, h:2304, format:JPEG\/R(4101), min_duration:33333333, stall:61341696], [w:3072, h:3072, format:JPEG\/R(4101), min_duration:33333333, stall:61341696], [w:4096, h:2160, format:JPEG\/R(4101), min_duration:33333333, stall:57507840], [w:3840, h:2160, format:JPEG\/R(4101), min_duration:33333333, stall:53913600], [w:3280, h:2464, format:JPEG\/R(4101), min_duration:33333333, stall:52532480], [w:4096, h:1844, format:JPEG\/R(4101), min_duration:33333333, stall:49094656], [w:3280, h:1846, format:JPEG\/R(4101), min_duration:33333333, stall:39356720], [w:2560, h:1920, format:JPEG\/R(4101), min_duration:33333333, stall:31948800], [w:2400, h:1800, format:JPEG\/R(4101), min_duration:33333333, stall:28080000], [w:1920, h:1440, format:JPEG\/R(4101), min_duration:33333333, stall:17971200], [w:2400, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:16848000], [w:1920, h:1080, format:JPEG\/R(4101), min_duration:16666666, stall:13478400], [w:1440, h:1440, format:JPEG\/R(4101), min_duration:33333333, stall:13478400], [w:1600, h:1200, format:JPEG\/R(4101), min_duration:33333333, stall:12480000], [w:1440, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:10108800], [w:1280, h:960, format:JPEG\/R(4101), min_duration:33333333, stall:7987200], [w:1080, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:7581600], [w:1600, h:720, format:JPEG\/R(4101), min_duration:33333333, stall:7488000], [w:1280, h:720, format:JPEG\/R(4101), min_duration:16666666, stall:5990400], [w:800, h:600, format:JPEG\/R(4101), min_duration:33333333, stall:3120000], [w:720, h:480, format:JPEG\/R(4101), min_duration:33333333, stall:2246400], [w:640, h:480, format:JPEG\/R(4101), min_duration:33333333, stall:1996800], [w:352, h:288, format:JPEG\/R(4101), min_duration:33333333, stall:658944], [w:320, h:240, format:JPEG\/R(4101), min_duration:33333333, stall:499200], [w:176, h:144, format:JPEG\/R(4101), min_duration:33333333, stall:164736]), HighResolutionOutputs(), Inputs([w:4096, h:3072, format:PRIVATE(34)], [w:4096, h:2304, format:PRIVATE(34)], [w:3072, h:3072, format:PRIVATE(34)], [w:4096, h:2160, format:PRIVATE(34)], [w:3840, h:2160, format:PRIVATE(34)], [w:3280, h:2464, format:PRIVATE(34)], [w:4096, h:1844, format:PRIVATE(34)], [w:3280, h:1846, format:PRIVATE(34)], [w:4096, h:3072, format:YUV_420_888(35)], [w:4096, h:2304, format:YUV_420_888(35)], [w:3072, h:3072, format:YUV_420_888(35)], [w:4096, h:2160, format:YUV_420_888(35)], [w:3840, h:2160, format:YUV_420_888(35)], [w:3280, h:2464, format:YUV_420_888(35)], [w:4096, h:1844, format:YUV_420_888(35)], [w:3280, h:1846, format:YUV_420_888(35)], [w:4096, h:3072, format:UNKNOWN(54)], [w:4096, h:2304, format:UNKNOWN(54)], [w:3072, h:3072, format:UNKNOWN(54)], [w:4096, h:2160, format:UNKNOWN(54)], [w:3840, h:2160, format:UNKNOWN(54)], [w:3280, h:2464, format:UNKNOWN(54)], [w:4096, h:1844, format:UNKNOWN(54)], [w:3280, h:1846, format:UNKNOWN(54)]), ValidOutputFormatsForInput([in:PRIVATE(34), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)], [in:YUV_420_888(35), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)], [in:UNKNOWN(54), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)]), HighSpeedVideoConfigurations([w:3840, h:2160, min_fps:30, max_fps:120], [w:3840, h:2160, min_fps:60, max_fps:120], [w:3840, h:2160, min_fps:120, max_fps:120], [w:1280, h:720, min_fps:30, max_fps:120], [w:1280, h:720, min_fps:60, max_fps:120], [w:1280, h:720, min_fps:120, max_fps:120], [w:1280, h:720, min_fps:30, max_fps:240], [w:1280, h:720, min_fps:60, max_fps:240], [w:1280, h:720, min_fps:240, max_fps:240], [w:720, h:480, min_fps:30, max_fps:120], [w:720, h:480, min_fps:60, max_fps:120], [w:720, h:480, min_fps:120, max_fps:120], [w:720, h:480, min_fps:30, max_fps:240], [w:720, h:480, min_fps:60, max_fps:240], [w:720, h:480, min_fps:240, max_fps:240], [w:640, h:480, min_fps:30, max_fps:120], [w:640, h:480, min_fps:60, max_fps:120], [w:640, h:480, min_fps:120, max_fps:120], [w:640, h:480, min_fps:30, max_fps:240], [w:640, h:480, min_fps:60, max_fps:240], [w:640, h:480, min_fps:240, max_fps:240], [w:1920, h:1080, min_fps:30, max_fps:120], [w:1920, h:1080, min_fps:60, max_fps:120], [w:1920, h:1080, min_fps:120, max_fps:120], [w:1920, h:1080, min_fps:30, max_fps:240], [w:1920, h:1080, min_fps:60, max_fps:240], [w:1920, h:1080, min_fps:240, max_fps:240]))",
+        "android.sensor.availableTestPatternModes": [
+          0,
+          5
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([124\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 129\/128])",
+        "android.sensor.calibrationTransform2": "ColorSpaceTransform([122\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 125\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([84\/128, 0\/128, -18\/128], [-70\/128, 199\/128, -4\/128], [-24\/128, 62\/128, 46\/128])",
+        "android.sensor.colorTransform2": "ColorSpaceTransform([120\/128, -11\/128, -37\/128], [-87\/128, 230\/128, -18\/128], [-8\/128, 28\/128, 82\/128])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([97\/128, -17\/128, 43\/128], [35\/128, 72\/128, 21\/128], [3\/128, -80\/128, 182\/128])",
+        "android.sensor.forwardMatrix2": "ColorSpaceTransform([98\/128, -13\/128, 38\/128], [35\/128, 74\/128, 20\/128], [-7\/128, -62\/128, 174\/128])",
+        "android.sensor.info.activeArraySize": "0 0 4096 3072",
+        "android.sensor.info.activeArraySizeMaximumResolution": "0 0 8192 6144",
+        "android.sensor.info.binningFactor": "2x2",
+        "android.sensor.info.colorFilterArrangement": 3,
+        "android.sensor.info.exposureTimeRange": "30750..33794162826",
+        "android.sensor.info.lensShadingApplied": true,
+        "android.sensor.info.maxFrameDuration": 33794715822,
+        "android.sensor.info.physicalSize": "9.805824x7.354368",
+        "android.sensor.info.pixelArraySize": "4096x3072",
+        "android.sensor.info.pixelArraySizeMaximumResolution": "8192x6144",
+        "android.sensor.info.preCorrectionActiveArraySize": "0 0 4096 3072",
+        "android.sensor.info.preCorrectionActiveArraySizeMaximumResolution": "0 0 8192 6144",
+        "android.sensor.info.sensitivityRange": "50..3200",
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 1023,
+        "android.sensor.maxAnalogSensitivity": 3200,
+        "android.sensor.orientation": 90,
+        "android.sensor.referenceIlluminant1": 21,
+        "android.sensor.referenceIlluminant2": "17",
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 10,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 512
+      }
+    },
+    {
+      "id": "1",
+      "physicalCameraIds": [],
+      "capabilities": [
+        0,
+        3,
+        7,
+        4,
+        5,
+        1,
+        6,
+        2,
+        19,
+        18,
+        20
+      ],
+      "streamConfigurations": {
+        "outputFormats": {
+          "32": [
+            "4080x3072"
+          ],
+          "256": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440"
+          ],
+          "34": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "35": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "36": [
+            "4080x3072"
+          ],
+          "37": [
+            "4080x3072"
+          ],
+          "54": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "1212500294": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ],
+          "4101": [
+            "4080x3072",
+            "3072x3072",
+            "4080x2296",
+            "3840x2160",
+            "3280x2464",
+            "4080x1836",
+            "3280x1846",
+            "2560x1920",
+            "2400x1800",
+            "1920x1440",
+            "2400x1080",
+            "1920x1080",
+            "1440x1440",
+            "1600x1200",
+            "1440x1080",
+            "1280x960",
+            "1080x1080",
+            "1600x720",
+            "1280x720",
+            "800x600",
+            "720x480",
+            "640x480",
+            "352x288",
+            "320x240",
+            "176x144"
+          ]
+        },
+        "inputFormats": {
+          "34": {
+            "sizes": [
+              "4080x3072",
+              "3072x3072",
+              "4080x2296",
+              "3840x2160",
+              "3280x2464",
+              "4080x1836",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          },
+          "35": {
+            "sizes": [
+              "4080x3072",
+              "3072x3072",
+              "4080x2296",
+              "3840x2160",
+              "3280x2464",
+              "4080x1836",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          },
+          "54": {
+            "sizes": [
+              "4080x3072",
+              "3072x3072",
+              "4080x2296",
+              "3840x2160",
+              "3280x2464",
+              "4080x1836",
+              "3280x1846"
+            ],
+            "validOutputFormats": [
+              "35",
+              "256",
+              "1212500294"
+            ]
+          }
+        },
+        "highSpeedVideoSizes": [],
+        "highSpeedVideoFpsRanges": []
+      },
+      "characteristics": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.colorCorrection.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          6
+        ],
+        "android.control.aeAvailablePriorityModes": [
+          0
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          "10..10",
+          "15..15",
+          "24..24",
+          "15..30",
+          "25..30",
+          "30..30"
+        ],
+        "android.control.aeCompensationRange": "-12..12",
+        "android.control.aeCompensationStep": "1\/6",
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0
+        ],
+        "android.control.availableEffects": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          7,
+          6
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-8.000000)",
+          "(mode:1, maxStreamingSize:1920 x 1080, zoomRatio: 1.000000-10.000000)",
+          "(mode:2, maxStreamingSize:3840 x 2160, zoomRatio: 1.000000-10.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.availableSceneModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "android.control.availableSettingsOverrides": [
+          0
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.awbAvailableModes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.lowLightBoostInfoLuminanceRange": "0.5..10.0",
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 0,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": "100..3199",
+        "android.control.zoomRatioRange": "1.0..8.0",
+        "android.edge.availableEdgeModes": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "android.flash.info.available": false,
+        "android.flash.singleStrengthDefaultLevel": 1,
+        "android.flash.singleStrengthMaxLevel": 1,
+        "android.flash.torchStrengthDefaultLevel": 1,
+        "android.flash.torchStrengthMaxLevel": 1,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.deviceType": 0,
+        "android.info.sessionConfigurationQueryVersion": 34,
+        "android.info.supportedHardwareLevel": 3,
+        "android.jpeg.availableThumbnailSizes": [
+          "0x0",
+          "176x144",
+          "240x144",
+          "256x144",
+          "240x160",
+          "256x154",
+          "246x184",
+          "240x240",
+          "320x240"
+        ],
+        "android.lens.distortion": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "android.lens.distortionMaximumResolution": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "android.lens.facing": 0,
+        "android.lens.info.availableApertures": [
+          2.2
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          3.61
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.21608184,
+        "android.lens.info.minimumFocusDistance": 0,
+        "android.lens.intrinsicCalibration": [
+          2820.3123,
+          2820.3125,
+          2040,
+          1536,
+          0
+        ],
+        "android.lens.intrinsicCalibrationMaximumResolution": [
+          5640.6245,
+          5640.625,
+          4080,
+          3072,
+          0
+        ],
+        "android.lens.poseReference": 0,
+        "android.lens.poseRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "android.lens.poseTranslation": [
+          0,
+          0,
+          0
+        ],
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          3,
+          7,
+          4,
+          5,
+          1,
+          6,
+          2,
+          19,
+          18,
+          20
+        ],
+        "android.request.availableColorSpaceProfiles": "android.hardware.camera2.params.ColorSpaceProfiles@3a27244",
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@f938f2d",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 2,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": "8",
+        "android.request.recommendedTenBitDynamicRangeProfile": 2,
+        "android.scaler.availableMaxDigitalZoom": 8,
+        "android.scaler.availableRotateAndCropModes": [
+          0
+        ],
+        "android.scaler.availableStreamUseCases": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          65536,
+          65537,
+          65538,
+          65539,
+          65540
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryConcurrentStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@ef921d1b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a4551964",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2b5b9634",
+          "android.hardware.camera2.params.MandatoryStreamCombination@517b213e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa054695",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b0514b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d094b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22f06517",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1b046517"
+        ],
+        "android.scaler.mandatoryPreviewStabilizationOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@f720d67d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb74d67d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@47885027",
+          "android.hardware.camera2.params.MandatoryStreamCombination@56b599b3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@421b7628",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dbc00984",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3a0b269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@20af269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b9fb269e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b3a7269e"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@b5673a94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f86e8851",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1f845c25",
+          "android.hardware.camera2.params.MandatoryStreamCombination@59f5c6b5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bb4a5a28",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3bdaf989",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb620f27",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dcaa1d4b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c80e7fe2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@841a2013",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bf7941c3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fd7b01f6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2a6944ab",
+          "android.hardware.camera2.params.MandatoryStreamCombination@464364e2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa3d737f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@56c8d429",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c4ac824c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@32295f92",
+          "android.hardware.camera2.params.MandatoryStreamCombination@21bd737f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@148d429",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f92c824c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9ea95f92",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1928b9a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5b13dca3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b808444d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@55a0804b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7701d772",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ad0c0837",
+          "android.hardware.camera2.params.MandatoryStreamCombination@822d8f46",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fd8e78a7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2bf9ccb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6df9b22e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5addf11c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@715b5f51",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ea7cee5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@108987ab",
+          "android.hardware.camera2.params.MandatoryStreamCombination@feb9c46a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9879b22e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a127cee5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8509114b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cd3a6d6b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d8e4f4ea",
+          "android.hardware.camera2.params.MandatoryStreamCombination@35444c09",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2b8dae20",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cefe43a8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b936692c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@50bd74f8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@443d3c6b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6fe950ae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@126bbcfd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ec09ac1b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a47e68f3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@88bd3c6b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ca6950ae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b6ebbcfd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@989ac1b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c0fe68f3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2bf7f922",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a1900a52",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4e3896eb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@29587e5e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22b896eb"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@b5673a94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@98d05c25",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8000417",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cf61c421",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cc201b64",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c80e7fe2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3266a37d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@72173bb6"
+        ],
+        "android.scaler.mandatoryUseCaseStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@8e99a0a8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4836aff0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@72822c64",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1a8772d0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6d0f0095",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3acc861f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4b9616e8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e4cbe032",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1012e5dc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa75533a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@44b4661b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@49928cb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@510ad3c5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6bf95f89",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d3a43a69",
+          "android.hardware.camera2.params.MandatoryStreamCombination@421bce7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7840a449",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7acbc67",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ad20d7b5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@94466411",
+          "android.hardware.camera2.params.MandatoryStreamCombination@34a9db9b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fada25e9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3b732cb1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@72749f3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5b80c7d7"
+        ],
+        "android.scaler.streamConfigurationMap": "StreamConfiguration(Outputs([w:4080, h:3072, format:RAW_SENSOR(32), min_duration:33333333, stall:0], [w:4080, h:3072, format:JPEG(256), min_duration:33333333, stall:81469440], [w:3072, h:3072, format:JPEG(256), min_duration:33333333, stall:61341696], [w:4080, h:2296, format:JPEG(256), min_duration:33333333, stall:60889920], [w:3840, h:2160, format:JPEG(256), min_duration:33333333, stall:53913600], [w:3280, h:2464, format:JPEG(256), min_duration:33333333, stall:52532480], [w:4080, h:1836, format:JPEG(256), min_duration:33333333, stall:48690720], [w:3280, h:1846, format:JPEG(256), min_duration:33333333, stall:39356720], [w:2560, h:1920, format:JPEG(256), min_duration:33333333, stall:31948800], [w:2400, h:1800, format:JPEG(256), min_duration:33333333, stall:28080000], [w:1920, h:1440, format:JPEG(256), min_duration:33333333, stall:17971200], [w:2400, h:1080, format:JPEG(256), min_duration:33333333, stall:16848000], [w:1920, h:1080, format:JPEG(256), min_duration:16666666, stall:13478400], [w:1440, h:1440, format:JPEG(256), min_duration:33333333, stall:13478400], [w:4080, h:3072, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3072, h:3072, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4080, h:2296, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3840, h:2160, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3280, h:2464, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4080, h:1836, format:PRIVATE(34), min_duration:33333333, stall:0], [w:3280, h:1846, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2560, h:1920, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2400, h:1800, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1920, h:1440, format:PRIVATE(34), min_duration:33333333, stall:0], [w:2400, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1920, h:1080, format:PRIVATE(34), min_duration:16666666, stall:0], [w:1440, h:1440, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1600, h:1200, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1440, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1280, h:960, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1080, h:1080, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1600, h:720, format:PRIVATE(34), min_duration:33333333, stall:0], [w:1280, h:720, format:PRIVATE(34), min_duration:16666666, stall:0], [w:800, h:600, format:PRIVATE(34), min_duration:33333333, stall:0], [w:720, h:480, format:PRIVATE(34), min_duration:33333333, stall:0], [w:640, h:480, format:PRIVATE(34), min_duration:33333333, stall:0], [w:352, h:288, format:PRIVATE(34), min_duration:33333333, stall:0], [w:320, h:240, format:PRIVATE(34), min_duration:33333333, stall:0], [w:176, h:144, format:PRIVATE(34), min_duration:33333333, stall:0], [w:4080, h:3072, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3072, h:3072, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4080, h:2296, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3840, h:2160, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3280, h:2464, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4080, h:1836, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:3280, h:1846, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2560, h:1920, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2400, h:1800, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1920, h:1440, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:2400, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1920, h:1080, format:YUV_420_888(35), min_duration:16666666, stall:0], [w:1440, h:1440, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1600, h:1200, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1440, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1280, h:960, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1080, h:1080, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1600, h:720, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:1280, h:720, format:YUV_420_888(35), min_duration:16666666, stall:0], [w:800, h:600, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:720, h:480, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:640, h:480, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:352, h:288, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:320, h:240, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:176, h:144, format:YUV_420_888(35), min_duration:33333333, stall:0], [w:4080, h:3072, format:RAW_PRIVATE(36), min_duration:33333333, stall:0], [w:4080, h:3072, format:RAW10(37), min_duration:33333333, stall:0], [w:4080, h:3072, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3072, h:3072, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4080, h:2296, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3840, h:2160, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3280, h:2464, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4080, h:1836, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:3280, h:1846, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2560, h:1920, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2400, h:1800, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1920, h:1440, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:2400, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1920, h:1080, format:UNKNOWN(54), min_duration:16666666, stall:0], [w:1440, h:1440, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1600, h:1200, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1440, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1280, h:960, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1080, h:1080, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1600, h:720, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:1280, h:720, format:UNKNOWN(54), min_duration:16666666, stall:0], [w:800, h:600, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:720, h:480, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:640, h:480, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:352, h:288, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:320, h:240, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:176, h:144, format:UNKNOWN(54), min_duration:33333333, stall:0], [w:4080, h:3072, format:HEIC(1212500294), min_duration:33333333, stall:728571392], [w:3072, h:3072, format:HEIC(1212500294), min_duration:33333333, stall:548571456], [w:4080, h:2296, format:HEIC(1212500294), min_duration:33333333, stall:544531264], [w:3840, h:2160, format:HEIC(1212500294), min_duration:33333333, stall:482142880], [w:3280, h:2464, format:HEIC(1212500294), min_duration:33333333, stall:469791648], [w:4080, h:1836, format:HEIC(1212500294), min_duration:33333333, stall:435435264], [w:3280, h:1846, format:HEIC(1212500294), min_duration:33333333, stall:351962432], [w:2560, h:1920, format:HEIC(1212500294), min_duration:33333333, stall:285714272], [w:2400, h:1800, format:HEIC(1212500294), min_duration:33333333, stall:251116064], [w:1920, h:1440, format:HEIC(1212500294), min_duration:33333333, stall:160714272], [w:2400, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:150669648], [w:1920, h:1080, format:HEIC(1212500294), min_duration:16666666, stall:120535720], [w:1440, h:1440, format:HEIC(1212500294), min_duration:33333333, stall:120535720], [w:1600, h:1200, format:HEIC(1212500294), min_duration:33333333, stall:111607144], [w:1440, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:90401784], [w:1280, h:960, format:HEIC(1212500294), min_duration:33333333, stall:71428568], [w:1080, h:1080, format:HEIC(1212500294), min_duration:33333333, stall:67801336], [w:1600, h:720, format:HEIC(1212500294), min_duration:33333333, stall:66964288], [w:1280, h:720, format:HEIC(1212500294), min_duration:16666666, stall:53571428], [w:800, h:600, format:HEIC(1212500294), min_duration:33333333, stall:27901786], [w:720, h:480, format:HEIC(1212500294), min_duration:33333333, stall:20089284], [w:640, h:480, format:HEIC(1212500294), min_duration:33333333, stall:17857142], [w:352, h:288, format:HEIC(1212500294), min_duration:33333333, stall:5892857], [w:320, h:240, format:HEIC(1212500294), min_duration:33333333, stall:4464285], [w:176, h:144, format:HEIC(1212500294), min_duration:33333333, stall:1473214], [w:4080, h:3072, format:JPEG\/R(4101), min_duration:33333333, stall:81469440], [w:3072, h:3072, format:JPEG\/R(4101), min_duration:33333333, stall:61341696], [w:4080, h:2296, format:JPEG\/R(4101), min_duration:33333333, stall:60889920], [w:3840, h:2160, format:JPEG\/R(4101), min_duration:33333333, stall:53913600], [w:3280, h:2464, format:JPEG\/R(4101), min_duration:33333333, stall:52532480], [w:4080, h:1836, format:JPEG\/R(4101), min_duration:33333333, stall:48690720], [w:3280, h:1846, format:JPEG\/R(4101), min_duration:33333333, stall:39356720], [w:2560, h:1920, format:JPEG\/R(4101), min_duration:33333333, stall:31948800], [w:2400, h:1800, format:JPEG\/R(4101), min_duration:33333333, stall:28080000], [w:1920, h:1440, format:JPEG\/R(4101), min_duration:33333333, stall:17971200], [w:2400, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:16848000], [w:1920, h:1080, format:JPEG\/R(4101), min_duration:16666666, stall:13478400], [w:1440, h:1440, format:JPEG\/R(4101), min_duration:33333333, stall:13478400], [w:1600, h:1200, format:JPEG\/R(4101), min_duration:33333333, stall:12480000], [w:1440, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:10108800], [w:1280, h:960, format:JPEG\/R(4101), min_duration:33333333, stall:7987200], [w:1080, h:1080, format:JPEG\/R(4101), min_duration:33333333, stall:7581600], [w:1600, h:720, format:JPEG\/R(4101), min_duration:33333333, stall:7488000], [w:1280, h:720, format:JPEG\/R(4101), min_duration:16666666, stall:5990400], [w:800, h:600, format:JPEG\/R(4101), min_duration:33333333, stall:3120000], [w:720, h:480, format:JPEG\/R(4101), min_duration:33333333, stall:2246400], [w:640, h:480, format:JPEG\/R(4101), min_duration:33333333, stall:1996800], [w:352, h:288, format:JPEG\/R(4101), min_duration:33333333, stall:658944], [w:320, h:240, format:JPEG\/R(4101), min_duration:33333333, stall:499200], [w:176, h:144, format:JPEG\/R(4101), min_duration:33333333, stall:164736]), HighResolutionOutputs(), Inputs([w:4080, h:3072, format:PRIVATE(34)], [w:3072, h:3072, format:PRIVATE(34)], [w:4080, h:2296, format:PRIVATE(34)], [w:3840, h:2160, format:PRIVATE(34)], [w:3280, h:2464, format:PRIVATE(34)], [w:4080, h:1836, format:PRIVATE(34)], [w:3280, h:1846, format:PRIVATE(34)], [w:4080, h:3072, format:YUV_420_888(35)], [w:3072, h:3072, format:YUV_420_888(35)], [w:4080, h:2296, format:YUV_420_888(35)], [w:3840, h:2160, format:YUV_420_888(35)], [w:3280, h:2464, format:YUV_420_888(35)], [w:4080, h:1836, format:YUV_420_888(35)], [w:3280, h:1846, format:YUV_420_888(35)], [w:4080, h:3072, format:UNKNOWN(54)], [w:3072, h:3072, format:UNKNOWN(54)], [w:4080, h:2296, format:UNKNOWN(54)], [w:3840, h:2160, format:UNKNOWN(54)], [w:3280, h:2464, format:UNKNOWN(54)], [w:4080, h:1836, format:UNKNOWN(54)], [w:3280, h:1846, format:UNKNOWN(54)]), ValidOutputFormatsForInput([in:PRIVATE(34), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)], [in:YUV_420_888(35), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)], [in:UNKNOWN(54), out:YUV_420_888(35), JPEG(256), HEIC(1212500294)]), HighSpeedVideoConfigurations())",
+        "android.sensor.availableTestPatternModes": [
+          0,
+          1
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([129\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 129\/128])",
+        "android.sensor.calibrationTransform2": "ColorSpaceTransform([128\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 129\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([61\/128, 25\/128, -9\/128], [-108\/128, 219\/128, 11\/128], [-34\/128, 69\/128, 47\/128])",
+        "android.sensor.colorTransform2": "ColorSpaceTransform([113\/128, 13\/128, -63\/128], [-55\/128, 210\/128, -59\/128], [3\/128, 29\/128, 63\/128])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([135\/128, -37\/128, 26\/128], [66\/128, 60\/128, 2\/128], [1\/128, -88\/128, 193\/128])",
+        "android.sensor.forwardMatrix2": "ColorSpaceTransform([96\/128, -34\/128, 61\/128], [14\/128, 70\/128, 44\/128], [-38\/128, -75\/128, 219\/128])",
+        "android.sensor.info.activeArraySize": "0 0 4080 3072",
+        "android.sensor.info.activeArraySizeMaximumResolution": "0 0 8160 6144",
+        "android.sensor.info.binningFactor": "2x2",
+        "android.sensor.info.colorFilterArrangement": 2,
+        "android.sensor.info.exposureTimeRange": "21124..480321020",
+        "android.sensor.info.lensShadingApplied": true,
+        "android.sensor.info.maxFrameDuration": 480394313,
+        "android.sensor.info.physicalSize": "5.2224x3.93216",
+        "android.sensor.info.pixelArraySize": "4080x3072",
+        "android.sensor.info.pixelArraySizeMaximumResolution": "8160x6144",
+        "android.sensor.info.preCorrectionActiveArraySize": "0 0 4080 3072",
+        "android.sensor.info.preCorrectionActiveArraySizeMaximumResolution": "0 0 8160 6144",
+        "android.sensor.info.sensitivityRange": "50..3200",
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 1023,
+        "android.sensor.maxAnalogSensitivity": 3200,
+        "android.sensor.orientation": 270,
+        "android.sensor.referenceIlluminant1": 21,
+        "android.sensor.referenceIlluminant2": "17",
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 10,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 512
+      }
+    }
+  ]
+}
