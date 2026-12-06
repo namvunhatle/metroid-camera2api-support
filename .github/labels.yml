@@ -14,13 +14,19 @@
   description: Maintenance that is not a feature or a fix
   color: "fef2c0"
 
-# area — rename or extend these to match your project
-- name: "area:core"
-  description: Core logic and libraries
+# area — the parts of the camera stack this project touches
+- name: "area:research"
+  description: LEVEL_3 requirement matrix, device audits and documentation
   color: "1d76db"
-- name: "area:ui"
-  description: User interface and assets
+- name: "area:camera-hal"
+  description: Vendor camera HAL, static metadata and device trees
   color: "0e8a16"
+- name: "area:framework"
+  description: Android framework, camera service and Camera2 behaviour
+  color: "5319e7"
+- name: "area:tooling"
+  description: Capability dump, diff and validation tools
+  color: "bfd4f2"
 - name: "area:ci"
   description: GitHub Actions, release pipeline and repo automation
   color: "c5def5"

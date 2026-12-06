@@ -1,2 +1,2 @@
-# Replace @OWNER with the GitHub user or team that should review every change.
-* @OWNER
+# Every change needs a review from the owner.
+* @namvunhatle

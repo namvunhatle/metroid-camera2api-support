@@ -32,6 +32,9 @@ scan "AWS access key id" "AKIA[0-9A-Z]{16}"
 # Absolute home directories leak a person's name on a public repository.
 scan "personal absolute path" "/Users/[A-Za-z0-9._-]+/"
 
+# Keep the template's placeholder from coming back after the repository is named.
+scan "unreplaced template placeholder" "PROJECT_NAME"
+
 # --- TODO: build + test your project ---
 # Add the real commands below, for example:
 #   npm ci && npm test

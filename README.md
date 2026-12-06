@@ -1,33 +1,67 @@
-# PROJECT_NAME
+# metroid-camera2api-support
 
-One line: what it is, and who it is for.
+Research and tooling toward full Camera2 API **level 3** support on **every physical
+camera ID** of an Android device.
 
-> **Status: experimental.** Say plainly what works, what is untested, and what will break.
+> **Status: research.** Nothing is enabled yet. The first deliverable is an audit: what each
+> camera ID reports today, what LEVEL_3 actually requires, and which gaps are metadata, vendor
+> HAL configuration, or hardware that cannot meet the requirement.
 
 ## Status
 
 | Area | State |
 |---|---|
-| Install | ... |
-| Core features | ... |
-| Platforms | ... |
+| LEVEL_3 requirement matrix (CDD + Camera2 CTS) | not written yet |
+| On-device audit of every camera ID, including physical IDs | not written yet |
+| Target device | not chosen; the audit is meant to be device-agnostic |
+| Override path (vendor metadata, device tree, module) | undecided — follows from the audit |
+| Validation (`Camera2Level3Test`, third-party probes) | not started |
 | Tests | `scripts/ci.sh` runs on every push and pull request |
+
+## Goal
+
+Make the camera stack report `INFO_SUPPORTED_HARDWARE_LEVEL_3` for every camera ID — including
+the physical cameras behind a logical multi-camera — and actually back that claim. Spoofing the
+flag alone is out of scope: apps that check the level will then use features the HAL does not
+deliver, and the result is worse than an honest LIMITED or FULL.
+
+## Approach (provisional)
+
+1. Encode the LEVEL_3 requirements as a checklist, citing the Android CDD and the
+   `Camera2Level3Test` CTS package. The public API docs only summarise the level
+   (FULL plus RAW capture and additional stream configurations); the checklist has to come
+   from the compatibility definition and CTS.
+2. Dump every camera ID's static characteristics, `CameraManager.getPhysicalCameraIds()`,
+   openable formats and `dumpsys media.camera` output from a real device.
+3. Diff the dump against the checklist. Classify every gap as metadata-only, vendor HAL
+   configuration, or a hardware limit.
+4. Pick the narrowest fix that makes the reported level true for that device, then validate
+   with CTS and with apps that actually exercise the capabilities.
+
+## Open questions
+
+- Which device family is the first target? Vendor HAL (Qualcomm CamX, MediaTek, Samsung) decides
+  which overrides are even possible.
+- Is the bootloader unlocked and is root available? Several paths need a writable vendor image.
+- Do the physical camera IDs appear in `CameraManager.getCameraIdList()`, or only behind the
+  logical camera? Many vendors hide the aux sensors from third-party apps.
+- Does the audit tool ship as an Android app, as `adb` + host-side scripts, or both?
 
 ## Install
 
-```bash
-# replace with the real install steps
-```
+Nothing to install yet: the repository is a research scaffold.
 
 ## Usage
 
-```bash
-# replace with the shortest useful example
-```
+Nothing to run yet. See the issue tracker for the first audit tasks.
 
 ## Limitations
 
-- ...
+- No target device yet, so there is no empirical data in this repository.
+- LEVEL_3 is declared by the vendor camera HAL. Editing metadata can change what the framework
+  reports without changing what the hardware does.
+- Physical cameras behind a logical multi-camera are not always openable by third-party apps;
+  some of the required guarantees are per logical device, not per physical ID.
 
 ## Contributing
 
@@ -35,10 +69,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and labels are described there to
 
 ## Credits & upstream licenses
 
-Keep this section when you copy, vendor or port code. Name the upstream project, link it, and state
-its license; keep the license files it ships with.
-
-- ... (upstream project, link, license)
+- Repository scaffolded from [namvunhatle/project-template](https://github.com/namvunhatle/project-template)
+  (CI, release, labels and issue forms).
+- No third-party code is vendored yet. Record upstream project, link and license here when it is.
 
 ## License
 

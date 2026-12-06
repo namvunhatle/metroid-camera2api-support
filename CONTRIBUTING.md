@@ -22,8 +22,9 @@ Example: `fix(api): return 404 for a missing record instead of 500`
 ## Issues and labels
 
 - Every bug, feature and planned task gets an issue. A plan that is "for later" lives in an issue, not in chat.
-- Labels: `bug`, `enhancement`, `documentation`, `chore`; `area:core`, `area:ui`, `area:ci`;
-  plus `performance`, `good first issue`, `help wanted`, `blocked`.
+- Labels: `bug`, `enhancement`, `documentation`, `chore`; `area:research`, `area:camera-hal`,
+  `area:framework`, `area:tooling`, `area:ci`; plus `performance`, `good first issue`,
+  `help wanted`, `blocked`.
 - `.github/labels.yml` is the source of truth; `sync-labels` applies it on `main`.
 
 ## Release and versioning
