@@ -24,8 +24,10 @@
 // vendored dependencies. The main Zygisk library only dlopen()s it from a
 // memfd, after reading both files while the module directory is accessible.
 //
-// Everything is installed in every app process Zygisk loads into. A file named
-// "disabled" in the module directory turns it off.
+// Both hooks are installed only from postAppSpecialize, i.e. only after the
+// process has been specialized as an app. onLoad does not hook anything, so
+// system_server and zygote are never touched. A file named "disabled" in the
+// module directory turns it off.
 
 #include <android/dlext.h>
 #include <android/log.h>
@@ -139,7 +141,23 @@ bool disabled_flag_present(int module_dir_fd) {
 
 bool is_special_process(const std::string &name) {
     return name == "zygote64" || name == "zygote" || name == "usap64" ||
-           name == "usap32" || name.empty();
+           name == "usap32" || name == "usap" || name == "system_server" ||
+           name.empty();
+}
+
+std::string process_name_from_args(JNIEnv *env, const zygisk::AppSpecializeArgs *args) {
+    if (env == nullptr || args == nullptr || args->nice_name == nullptr) return {};
+    const char *chars = env->GetStringUTFChars(args->nice_name, nullptr);
+    std::string name = chars != nullptr ? chars : "";
+    if (chars != nullptr) env->ReleaseStringUTFChars(args->nice_name, chars);
+    return name;
+}
+
+std::string package_from_process_name(const std::string &process) {
+    std::string package = process;
+    const auto colon = package.find(':');
+    if (colon != std::string::npos) package.resize(colon);
+    return package;
 }
 
 std::string current_package_name() {
@@ -153,8 +171,10 @@ void hook_read_callback(const prop_info *info, PropertyValueCallback callback, v
         info != nullptr && callback != nullptr) {
         const prop_info *aux = __system_property_find(kAuxProperty);
         if (aux != nullptr && aux == info) {
-            std::string package = current_package_name();
-            if (package.empty()) package = process_package;
+            // postAppSpecialize stores the app package here; prefer it over
+            // /proc/self/cmdline, which can still say usap64 under ReZygisk.
+            std::string package = process_package;
+            if (package.empty()) package = current_package_name();
             if (!package.empty()) {
                 static std::atomic<bool> logged{false};
                 if (!logged.exchange(true)) {
@@ -316,6 +336,28 @@ jobject get_camera_id_list_method(JNIEnv *env) {
     return method;
 }
 
+bool install_property_hook(zygisk::Api *api, const std::string &package) {
+    if (api == nullptr) {
+        LOGE("property hook: null Zygisk API");
+        return false;
+    }
+    struct stat info {};
+    if (stat(kRuntimeLibrary, &info) != 0) {
+        LOGE("cannot stat %s: %s", kRuntimeLibrary, std::strerror(errno));
+        return false;
+    }
+    api->pltHookRegister(
+            info.st_dev, info.st_ino, "__system_property_read_callback",
+            reinterpret_cast<void *>(hook_read_callback),
+            reinterpret_cast<void **>(&original_read_callback));
+    if (!api->pltHookCommit()) {
+        LOGE("property hook: pltHookCommit failed");
+        return false;
+    }
+    LOGI("property hook installed, package=%s", package.c_str());
+    return true;
+}
+
 void install_camera_reorder(JNIEnv *env) {
     if (env == nullptr || hook_library == nullptr || hook_init == nullptr ||
         hook_install == nullptr) {
@@ -396,54 +438,89 @@ public:
         this->api = api;
         this->env = env;
         process_package = package_from_cmdline();
-
-        struct stat info {};
-        if (stat(kRuntimeLibrary, &info) != 0) {
-            LOGE("cannot stat %s: %s", kRuntimeLibrary, std::strerror(errno));
-            return;
-        }
-        api->pltHookRegister(
-                info.st_dev, info.st_ino, "__system_property_read_callback",
-                reinterpret_cast<void *>(hook_read_callback),
-                reinterpret_cast<void **>(&original_read_callback));
-        if (!api->pltHookCommit()) {
-            LOGE("pltHookCommit failed");
-        } else {
-            LOGI("hook installed, package=%s", process_package.c_str());
-        }
+        // No hooks here: onLoad runs in every process, including system_server.
+        LOGI("onLoad: process=%s (no hooks installed)", process_package.c_str());
     }
 
     void preAppSpecialize(zygisk::AppSpecializeArgs *args) override {
+        const std::string args_name = process_name_from_args(env, args);
         const int module_dir = api->getModuleDir();
-        const bool enabled = !disabled_flag_present(module_dir);
-        hook_enabled.store(enabled, std::memory_order_relaxed);
-        LOGI("enabled=%d", enabled);
-        if (!enabled || module_dir < 0) return;
+        bool enabled = false;
 
-        // Both files must be read here: the module directory is readable in
-        // the pre-specialization zygote context, not necessarily afterwards.
-        read_whole_file_at(module_dir, "hook.dex", hook_dex);
-        hook_library = load_hook_library(module_dir);
-        if (hook_library != nullptr) {
-            hook_init = reinterpret_cast<HookInit>(
-                    dlsym(hook_library, "cameraaux_hook_init"));
-            hook_install = reinterpret_cast<HookInstall>(
-                    dlsym(hook_library, "cameraaux_hook_install"));
-            if (hook_init == nullptr || hook_install == nullptr) {
-                LOGE("hook library is missing its entry points");
+        if (module_dir < 0) {
+            LOGE("getModuleDir failed: %d", module_dir);
+        } else {
+            enabled = !disabled_flag_present(module_dir);
+            if (enabled) {
+                // Both files must be read here: the module directory is
+                // readable before specialization, not necessarily afterwards.
+                read_whole_file_at(module_dir, "hook.dex", hook_dex);
+                hook_library = load_hook_library(module_dir);
+                if (hook_library != nullptr) {
+                    hook_init = reinterpret_cast<HookInit>(
+                            dlsym(hook_library, "cameraaux_hook_init"));
+                    hook_install = reinterpret_cast<HookInstall>(
+                            dlsym(hook_library, "cameraaux_hook_install"));
+                    if (hook_init == nullptr || hook_install == nullptr) {
+                        LOGE("hook library is missing its entry points");
+                    }
+                }
+            }
+            if (close(module_dir) != 0) {
+                LOGE("close(module_dir=%d) failed: %s", module_dir,
+                     std::strerror(errno));
+            } else {
+                LOGI("closed module dir fd %d", module_dir);
             }
         }
+
+        hook_enabled.store(enabled, std::memory_order_relaxed);
+        LOGI("preAppSpecialize: nice_name=%s uid=%d enabled=%d", args_name.c_str(),
+             args != nullptr ? args->uid : -1, enabled);
     }
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs *args) override {
-        std::string package = package_from_activity_thread(env);
-        if (is_special_process(package)) package = package_from_cmdline();
-        if (is_special_process(package)) package.clear();
-        if (!package.empty()) process_package = package;
-        LOGI("postAppSpecialize: %s", process_package.c_str());
-        if (hook_enabled.load(std::memory_order_relaxed)) {
-            install_camera_reorder(env);
+        const std::string args_name = process_name_from_args(env, args);
+        const std::string activity_name = package_from_activity_thread(env);
+        const std::string cmdline_name = package_from_cmdline();
+        const std::string source = !args_name.empty()
+                                       ? args_name
+                                       : (!activity_name.empty() ? activity_name
+                                                                 : cmdline_name);
+        const std::string package = package_from_process_name(source);
+        const jint uid = args != nullptr ? args->uid : -1;
+
+        LOGI("postAppSpecialize: nice_name=%s activity=%s cmdline=%s uid=%d",
+             args_name.c_str(), activity_name.c_str(), cmdline_name.c_str(), uid);
+
+        // postAppSpecialize is the app-specialization callback. Never hook
+        // system_server, zygote, or an unspecialized USAP.
+        if (source == "system_server" || source == "zygote" || source == "zygote64" ||
+            (is_special_process(source) && uid <= 0) || package.empty()) {
+            LOGI("skipping non-app process: %s", source.c_str());
+            return;
         }
+
+        process_package = package;
+        LOGI("postAppSpecialize: app package=%s", package.c_str());
+
+        if (!hook_enabled.load(std::memory_order_relaxed)) {
+            LOGI("module disabled; no hooks installed");
+            return;
+        }
+
+        // Order matters: the property hook must be active before app code
+        // reads vendor.camera.aux.packagelist; the reorder hook runs after it.
+        install_property_hook(api, package);
+        install_camera_reorder(env);
+    }
+
+    void preServerSpecialize(zygisk::ServerSpecializeArgs *args) override {
+        LOGI("preServerSpecialize: system_server (no hooks)");
+    }
+
+    void postServerSpecialize(const zygisk::ServerSpecializeArgs *args) override {
+        LOGI("postServerSpecialize: system_server (no hooks)");
     }
 
 private:

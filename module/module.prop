@@ -1,6 +1,6 @@
 id=camera-aux-unlock
 name=Camera Aux Unlock
-version=0.1.4
-versionCode=5
+version=0.1.5
+versionCode=6
 author=namvunhatle
 description=Expose every Camera2 camera on Nothing OS and make the logical multi-camera the first back camera.

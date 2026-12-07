@@ -18,6 +18,12 @@ On Android 17 the framework reads the property with `__system_property_find()` +
 `libandroid_runtime.so`, only for `vendor.camera.aux.packagelist`, and reports the current process
 package name. No per-app configuration, no system file changes.
 
+Both the property hook and the camera-reorder hook are installed from
+`postAppSpecialize`, after the process has been specialized as an app. `onLoad` installs
+nothing, and `preServerSpecialize`/`postServerSpecialize` are no-ops, so system_server and
+zygote are never hooked. The module directory fd returned by Zygisk is closed after the
+`hook.dex` and `hook/<abi>.so` files have been loaded.
+
 With the complete list visible, `getCameraIdList()` still starts with the standalone back camera
 (ID "0"). Apps such as Instagram take the first back camera, so they never see the physical IDs of
 the multi-camera. The module therefore installs a second hook with [LSPlant](https://github.com/LSPosed/LSPlant)
@@ -56,9 +62,15 @@ LSPlant only calls `shadowhook_hook_func_addr()` on already-loaded `libart.so` a
 does not use the monitor. The patch removes only the failing init step; see
 `third_party/NOTICE.md` and `hook/patches/`.
 
-Expected logcat sequence when the hook is active:
+Expected logcat sequence when the hook is active (app process):
 
 ```
+CameraAuxUnlock: onLoad: process=<app> (no hooks installed)
+CameraAuxUnlock: preAppSpecialize: nice_name=<app> uid=<uid> enabled=1
+CameraAuxUnlock: closed module dir fd <fd>
+CameraAuxUnlock: postAppSpecialize: nice_name=<app> activity=... cmdline=... uid=<uid>
+CameraAuxUnlock: postAppSpecialize: app package=<app>
+CameraAuxUnlock: property hook installed, package=<app>
 CameraAuxUnlock: shadowhook version ... init(mode=SHARED, debuggable=false): errno=0 (OK)
 CameraAuxUnlock: shadowhook init ok (linker DL monitor disabled by build)
 CameraAuxUnlock: lsplant initialised
@@ -66,6 +78,11 @@ CameraAuxUnlock: getCameraIdList hook installed
 CameraAuxUnlock: camera reorder hook active
 CameraAuxUnlock: reordered camera list: 4,0,1,2,3
 ```
+
+system_server must only show `onLoad: process=system_server (no hooks installed)`,
+`preServerSpecialize: system_server (no hooks)` and
+`postServerSpecialize: system_server (no hooks)`; no `property hook installed`, no
+`getCameraIdList hook installed`.
 
 ## Requirements
 
