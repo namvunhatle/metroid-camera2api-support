@@ -1,0 +1,30 @@
+Skip ShadowHook's DL-init/fini monitor.
+
+shadowhook_init() unconditionally calls sh_linker_init(), which resolves and
+inline-hooks linker64's soinfo::call_constructors()/call_destructors(). Under
+ReZygisk on Android 17 that step fails (SHADOWHOOK_ERRNO_INIT_LINKER, 12):
+ReZygisk has already modified/hooked the linker, and the app process may not be
+allowed to rewrite linker64. The monitor only feeds
+shadowhook_register_dl_init_callback()/shadowhook_register_dl_fini_callback(),
+which this module does not use. LSPlant only calls
+shadowhook_hook_func_addr() on already-loaded libart addresses; that path goes
+through sh_task_do() -> sh_switch_hook() and never uses the monitor.
+
+Skipping the linker hook therefore removes the only failing init step and
+leaves the address-based inline hook engine intact. sh_task_init() still queues
+its callbacks; nothing invokes them, which is harmless.
+
+--- a/shadowhook/src/main/cpp/shadowhook.c
++++ b/shadowhook/src/main/cpp/shadowhook.c
+@@ -87,7 +87,10 @@
+       sh_island_init();
+       sh_enter_init();
+       sh_switch_init();
+-      if (__predict_false(0 != sh_linker_init())) GOTO_END(SHADOWHOOK_ERRNO_INIT_LINKER);
++      // Camera Aux Unlock: the linker DL monitor is unused and conflicts
++      // with ReZygisk on Android 17 (errno 12). Address-based hooks do not
++      // need it; see module/hook/patches/shadowhook-skip-linker-monitor.patch.
++      SH_LOG_ALWAYS_SHOW("shadowhook: linker DL monitor disabled (Camera Aux Unlock)");
+       if (__predict_false(0 != sh_task_init())) GOTO_END(SHADOWHOOK_ERRNO_INIT_TASK);
+
+ #undef GOTO_END
