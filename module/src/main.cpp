@@ -354,7 +354,7 @@ bool install_property_hook(zygisk::Api *api, const std::string &package) {
         LOGE("property hook: pltHookCommit failed");
         return false;
     }
-    LOGI("property hook installed, package=%s", package.c_str());
+    LOGI("property hook active, package=%s", package.c_str());
     return true;
 }
 

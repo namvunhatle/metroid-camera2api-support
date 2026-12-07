@@ -70,7 +70,7 @@ CameraAuxUnlock: preAppSpecialize: nice_name=<app> uid=<uid> enabled=1
 CameraAuxUnlock: closed module dir fd <fd>
 CameraAuxUnlock: postAppSpecialize: nice_name=<app> activity=... cmdline=... uid=<uid>
 CameraAuxUnlock: postAppSpecialize: app package=<app>
-CameraAuxUnlock: property hook installed, package=<app>
+CameraAuxUnlock: property hook active, package=<app>
 CameraAuxUnlock: shadowhook version ... init(mode=SHARED, debuggable=false): errno=0 (OK)
 CameraAuxUnlock: shadowhook init ok (linker DL monitor disabled by build)
 CameraAuxUnlock: lsplant initialised
@@ -81,7 +81,7 @@ CameraAuxUnlock: reordered camera list: 4,0,1,2,3
 
 system_server must only show `onLoad: process=system_server (no hooks installed)`,
 `preServerSpecialize: system_server (no hooks)` and
-`postServerSpecialize: system_server (no hooks)`; no `property hook installed`, no
+`postServerSpecialize: system_server (no hooks)`; no `property hook active`, no
 `getCameraIdList hook installed`.
 
 ## Requirements
