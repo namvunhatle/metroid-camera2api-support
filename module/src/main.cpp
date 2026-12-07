@@ -174,7 +174,9 @@ void hook_read_callback(const prop_info *info, PropertyValueCallback callback, v
             // postAppSpecialize stores the app package here; prefer it over
             // /proc/self/cmdline, which can still say usap64 under ReZygisk.
             std::string package = process_package;
+            if (is_special_process(package)) package.clear();
             if (package.empty()) package = current_package_name();
+            if (is_special_process(package)) package.clear();
             if (!package.empty()) {
                 static std::atomic<bool> logged{false};
                 if (!logged.exchange(true)) {
@@ -501,8 +503,18 @@ public:
             return;
         }
 
-        process_package = package;
-        LOGI("postAppSpecialize: app package=%s", package.c_str());
+        if (is_special_process(package)) {
+            // ReZygisk can still report usap64 here even though this is the
+            // app-specialization callback. Leave process_package empty so the
+            // property hook falls back to /proc/self/cmdline at read time,
+            // when the process name has been updated.
+            process_package.clear();
+            LOGI("postAppSpecialize: app package unresolved (%s); using cmdline at read time",
+                 package.c_str());
+        } else {
+            process_package = package;
+            LOGI("postAppSpecialize: app package=%s", package.c_str());
+        }
 
         if (!hook_enabled.load(std::memory_order_relaxed)) {
             LOGI("module disabled; no hooks installed");
