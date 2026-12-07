@@ -10,7 +10,7 @@ OUT_DIR="${2:?usage: build-lsplant.sh <repo-root> <output-dir>}"
 LSPLANT_REPO="https://github.com/LSPosed/LSPlant.git"
 LSPLANT_COMMIT="afa900775f9d3a39970b0d6b7c7d4202ded61042"
 SHADOWHOOK_REPO="https://github.com/bytedance/android-inline-hook.git"
-SHADOWHOOK_COMMIT="854c775c2c3676e57a0f383597ebf420b5204161"
+SHADOWHOOK_COMMIT="5a3721710b088435369fd79a2bb8f5b32df82dcd"
 
 WORK="${WORK_DIR:-$(mktemp -d)}"
 mkdir -p "${WORK}"
@@ -27,6 +27,11 @@ git -C "${LS}" submodule update --init --recursive \
 
 git clone --quiet "${SHADOWHOOK_REPO}" "${SH}"
 git -C "${SH}" checkout --quiet "${SHADOWHOOK_COMMIT}"
+# ReZygisk's linker hooks make ShadowHook's DL-init/fini monitor fail with
+# errno 12 on Android 17. We do not use that monitor (LSPlant only needs
+# address-based inline hooks), so skip it. See the patch header for details.
+git -C "${SH}" apply \
+    "${REPO_ROOT}/module/hook/patches/shadowhook-skip-linker-monitor.patch"
 echo "::endgroup::"
 
 JNI_DIR="${LS}/lsplant/src/main/jni"

@@ -48,6 +48,25 @@ in `postAppSpecialize` after loading the small callback dex with `InMemoryDexCla
 LSPlant cannot initialise on the running Android build, the module logs the error and leaves the
 camera list untouched instead of crashing the process.
 
+ShadowHook is built with a small pinned patch that skips its optional DL-init/fini monitor.
+ShadowHook otherwise hooks linker64's `soinfo::call_constructors()/call_destructors()` during
+`shadowhook_init()`; ReZygisk on Android 17 already modifies the linker, so that step fails with
+error 12 and takes the whole init down. The module does not use the DL-init/fini callbacks:
+LSPlant only calls `shadowhook_hook_func_addr()` on already-loaded `libart.so` addresses, which
+does not use the monitor. The patch removes only the failing init step; see
+`third_party/NOTICE.md` and `hook/patches/`.
+
+Expected logcat sequence when the hook is active:
+
+```
+CameraAuxUnlock: shadowhook version ... init(mode=SHARED, debuggable=false): errno=0 (OK)
+CameraAuxUnlock: shadowhook init ok (linker DL monitor disabled by build)
+CameraAuxUnlock: lsplant initialised
+CameraAuxUnlock: getCameraIdList hook installed
+CameraAuxUnlock: camera reorder hook active
+CameraAuxUnlock: reordered camera list: 4,0,1,2,3
+```
+
 ## Requirements
 
 - KernelSU (>= 10940) with KernelSU Manager (ksud >= 11575)
